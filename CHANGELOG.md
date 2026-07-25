@@ -3,4 +3,30 @@
 ## Unreleased
 
 - Initialized the project architecture in Sprint-000.
+- Backfilled working-manuscript checkpoints for Sprints 001–010.
+- Added the current Sprint-010 working manuscript with promotion status and limitations.
 
+### Sprint Checkpoint History
+
+- Sprint-001: recorded vocabulary and the absence of admitted mathematics.
+- Sprint-002: recorded ledger governance and an empty mathematical ledger.
+- Sprint-003: recorded the proof-audit standard.
+- Sprint-004: recorded the source standard and absence of external reliance.
+- Sprint-005: recorded the provisional chapter architecture.
+- Sprint-006: added status-labeled finite baseline definitions.
+- Sprint-007: added C-001 with Candidate status.
+- Sprint-008: added the proof-complete draft and 834-case experiment result.
+- Sprint-009: recorded the artifact-level audit result.
+- Sprint-010: recorded deferred promotion and assembled the current working manuscript.
+- Sprint-011: recorded external AI review and Illustrative model classification.
+- Sprint-012: stabilized the illustrative baseline and formalized set-difference notation.
+- Sprint-013: compared weighted, direct-sum, and baseline construction rules.
+- Sprint-014: admitted C-002 for weighted-allocation existence.
+- Sprint-015: completed the C-002 proof and E-002 counterexample search.
+- Sprint-016: audited C-002 and deferred promotion.
+- Sprint-017: defined uniqueness and identifiability and recorded non-uniqueness under reconstruction alone.
+- Sprint-018: proved C-003 relative direct-sum existence and uniqueness.
+- Sprint-019: introduced normed approximation structure and proved C-004.
+- Sprint-020: audited C-003 and C-004, deferred all promotion, and recommended a non-arbitrary construction track.
+
+Every entry above includes frontmatter, chapters, figures, bibliography, appendices, exercises, proofs, references, releases, and solutions records.
