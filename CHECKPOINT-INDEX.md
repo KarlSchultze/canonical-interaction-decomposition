@@ -24,6 +24,9 @@ Every listed sprint has a complete repository-wide checkpoint package.
 | Sprint-018 | [Snapshot](manuscript/checkpoints/Sprint-018.md) | Complete across all required surfaces |
 | Sprint-019 | [Snapshot](manuscript/checkpoints/Sprint-019.md) | Complete across all required surfaces |
 | Sprint-020 | [Snapshot](manuscript/checkpoints/Sprint-020.md) | Complete across all required surfaces |
+| Sprint-021–050 | [Sprint-050 snapshot](manuscript/checkpoints/Sprint-050.md) | Thirty incremental packages complete across all required surfaces |
+| Sprint-051 | [Snapshot](manuscript/checkpoints/Sprint-051.md) | Complete across all required surfaces |
+| Sprint-052–100 | [Sprint-100 snapshot](manuscript/checkpoints/Sprint-100.md) | Forty-nine incremental packages complete across all required surfaces |
 
 ## Package Directories
 
@@ -38,4 +41,4 @@ Every listed sprint has a complete repository-wide checkpoint package.
 - `releases/`
 - `solutions/`
 
-Each directory contains `Sprint-001.md` through `Sprint-020.md`.
+Each directory contains `Sprint-001.md` through `Sprint-100.md`.

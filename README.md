@@ -1,5 +1,19 @@
 # Canonical Interaction Decomposition
 
+## Current Checkpoint
+
+Sprint-050 is complete. The readable manuscript is
+`manuscript/working-manuscript.md`. Sprints 021–050 add an audited finite
+set-function and Boolean-lattice Möbius extension while preserving explicit
+limits on novelty, application meaning, and promotion.
+
+Sprint-051 adds a Working feature-coalition application contract with explicit
+protocol provenance and interpretation boundaries.
+
+Sprints 052–100 add the audited stability, averaging-operator, orthogonal
+decomposition, energy, naturality, and operator/Möbius compatibility package.
+The reserved final title remains deferred after the Sprint-100 readiness gate.
+
 This repository is the publication-facing home for the canonical interaction decomposition research program.
 
 ## Status

@@ -2,9 +2,9 @@
 
 ## Working Manuscript
 
-**Checkpoint:** Sprint-020
+**Checkpoint:** Sprint-100
 **Status:** Research draft; not a release
-**Promotion status:** Mathematical promotion deferred; model classified Illustrative
+**Promotion status:** Classical finite set-function results admitted for bounded supporting exposition; project-level synthesis deferred
 
 This file is the current readable manuscript state. It includes status-labeled working material so progress is visible after each sprint. Inclusion here does not override laboratory audit or promotion decisions.
 
@@ -80,14 +80,16 @@ The result assumes an exact decomposition and does not establish that one exists
 
 ## 4. Unresolved Foundations
 
-The working manuscript does not yet settle:
+The original abstract model remains illustrative. The finite set-function
+extension now supplies one explicit construction, but the manuscript does not
+yet settle:
 
-- whether the abstract finite model is canonical, illustrative, or temporary;
-- how component families should be constructed;
-- when a decomposition exists;
-- what normalization could yield uniqueness or identifiability;
-- which analytic structure supports approximation bounds; or
-- which application domains the framework should represent.
+- whether that construction is appropriate beyond the fixed subset-sum model;
+- which application semantics justify treating coefficients as interactions;
+- how stable the coefficients are under noisy or estimated set-function data;
+- when sparse recovery is preferable to exact inversion;
+- which stronger approximation estimates hold under additional structure; or
+- what independent expert review is required before release.
 
 ## 5. Construction Rules under Investigation
 
@@ -121,6 +123,148 @@ Sprint-011 obtained external AI review. The reviewer confirmed C-001, found no b
 
 Sprint-020 external AI and integrated audit confirmed C-003 and C-004 but found neither suitable for canonical promotion. The central unresolved need is a non-arbitrary, domain-justified construction principle.
 
+## 9. Finite Set Functions and Möbius Components
+
+Let `N` be finite and let `f : P(N) -> V` be a vector-valued set function.
+For every `A contained in N`, define
+
+```text
+m_f(A) = sum over B contained in A of (-1)^(|A|-|B|) f(B).
+```
+
+This is the classical Boolean-lattice Möbius transform. It supplies a
+non-arbitrary coefficient rule once the subset order and empty-set baseline
+are fixed. The manuscript makes no novelty claim for this construction.
+
+### 9.1 Reconstruction and uniqueness
+
+For every `S contained in N`, finite binomial cancellation gives
+
+```text
+f(S) = sum over A contained in S of m_f(A).
+```
+
+The coefficients are unique among families satisfying this subset-sum
+reconstruction rule. This is transform-relative uniqueness, not a claim that
+all applications must adopt the rule.
+
+### 9.2 Order truncation
+
+At the full set, retain coefficients with `|A| <= k`. The remainder is the
+sum of coefficients above order `k`; in a normed codomain its norm is at most
+the sum of their norms. This is a finite triangle-inequality bound and does not
+provide an asymptotic convergence rate.
+
+### 9.3 Relabeling and finite differences
+
+The coefficient rule commutes with bijective relabeling of the ground set.
+Moreover, `m_f(A)` equals the iterated finite difference `Delta_A f(empty)`
+under the stated sign convention. Neither fact supplies causal semantics.
+
+### 9.4 Worked example and limitations
+
+The audited example on three labels has a baseline, three singleton terms, one
+pair term, and one triple term. It demonstrates recovery and truncation while
+keeping interpretation explicitly illustrative. C-005 through C-009 are
+Audited and available for bounded supporting exposition. Independent human
+review, a validated application contract, stability under noisy data, and any
+broader synthesis remain unresolved.
+
+## 10. Working Application Contract
+
+Let `N` be a finite feature set, `x` a fixed target, and `P` a complete
+coalition-evaluation protocol. The protocol defines
+
+```text
+v_P,x : P(N) -> V,
+```
+
+where `v_P,x(S)` is the reported output when coalition `S` is evaluated at
+`x`. The protocol must specify how absent features are handled, including any
+fixed reference values or reference distribution.
+
+The coefficient
+
+```text
+m_P,x(A)
+= sum over B contained in A
+  (-1)^(|A|-|B|) v_P,x(B)
+```
+
+is a protocol-relative algebraic interaction. It is not, without additional
+assumptions, a causal effect, an intrinsic model property, a statistical
+interaction parameter, or a measure of practical importance.
+
+This contract has Working status. Sprint-051 admitted no theorem and promoted
+no application conclusion.
+
+## 11. Finite Stability
+
+If two finite set functions differ by at most `delta` uniformly, their
+coefficient on `A` differs by at most
+
+```text
+2^|A| delta.
+```
+
+The factor follows from the `2^|A|` alternating terms and is sharp for scalar
+data. Stability is therefore finite and explicit but deteriorates
+exponentially with interaction order.
+
+## 12. Averaging-Operator Foundations
+
+Let `X=product_i X_i` carry a finite product probability measure and let
+`H=L^2(X)`. For `A contained in N`, `E_A` retains coordinates in `A`
+and averages the complement. The audited operator algebra is
+
+```text
+E_A E_B = E_(A intersection B).
+```
+
+Each `E_A` is a self-adjoint projection. Product independence is essential;
+an explicit perfectly dependent two-coordinate model violates the intersection
+composition law.
+
+## 13. Canonical Orthogonal Components
+
+Define
+
+```text
+Pi_A = sum over B contained in A
+       (-1)^(|A|-|B|) E_B.
+```
+
+The `Pi_A` are mutually orthogonal projections summing to the identity.
+Every `f in H` therefore has the unique expansion
+
+```text
+f = sum over A contained in N of Pi_A f,
+```
+
+with Parseval identity and exact order-tail energy decomposition. The
+construction is canonical relative to the product measure and its
+coordinate-retention operators.
+
+## 14. Operator/Möbius Bridge
+
+For fixed `f`, the Hilbert-valued set function `F_f(A)=E_Af` has Möbius
+coefficient
+
+```text
+m_F(A)=Pi_Af.
+```
+
+Thus the operator and Boolean-lattice formulations are exactly compatible.
+Measure-preserving relabelings transport the components naturally.
+
+## 15. Sprint-100 Readiness Decision
+
+C-010 through C-015 are Audited and suitable for bounded canonical
+exposition. The synthesis is rigorous, but it substantially organizes
+classical conditional-expectation, ANOVA/Hoeffding, orthogonal-projection, and
+Möbius-inversion structures. The reserved final title remains deferred pending
+independent expert review and a genuinely new unifying consequence.
+
 ## Checkpoint History
 
 - [Sprint-001](checkpoints/Sprint-001.md)
@@ -143,3 +287,6 @@ Sprint-020 external AI and integrated audit confirmed C-003 and C-004 but found 
 - [Sprint-018](checkpoints/Sprint-018.md)
 - [Sprint-019](checkpoints/Sprint-019.md)
 - [Sprint-020](checkpoints/Sprint-020.md)
+- [Sprint-021](checkpoints/Sprint-021.md) through [Sprint-050](checkpoints/Sprint-050.md)
+- [Sprint-051](checkpoints/Sprint-051.md)
+- [Sprint-052](checkpoints/Sprint-052.md) through [Sprint-100](checkpoints/Sprint-100.md)

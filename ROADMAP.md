@@ -53,4 +53,57 @@ Sprint-020 is complete: C-003 and C-004 are Audited; all promotion remains defer
 
 ## Next Priority
 
-Sprint-021 should select a concrete application domain or invariant construction principle and formulate a non-tautological component rule.
+Sprint-021 begins the plan recorded in `SPRINTS-021-050-PLAN.md`.
+
+The selected bounded domain is the space of finite set functions. The
+laboratory will investigate Möbius inversion on the Boolean lattice as a
+non-arbitrary component-construction principle. This is a research direction,
+not a promoted mathematical conclusion.
+
+## Planned Checkpoint Arcs
+
+- **Sprints 021–030:** define the domain and transform, compare construction
+  rules, then separately admit, prove, test, and audit reconstruction and
+  transform-relative uniqueness candidates.
+- **Sprints 031–040:** define interaction order and truncation, investigate
+  finite remainder and tail bounds, build examples, obtain external AI
+  critique, and apply a second promotion gate.
+- **Sprints 041–050:** investigate relabeling equivariance, finite-difference
+  interpretations, and one concrete application; stress-test the resulting
+  claims before a major integrated audit and promotion decision.
+
+Every executed sprint must satisfy `SPRINT-CHECKPOINT-PROTOCOL.md`, including
+an update or explicit no-change record in every required canonical subfolder
+and presentation of the current working manuscript. Planning does not mark any
+of these sprints complete.
+
+## Completed Set-Function Arc
+
+Sprints 021–050 are complete. They established and audited the finite
+set-function extension, C-005 through C-009, a worked illustrative application,
+and a bounded promotion decision. The project remains a research draft.
+
+## Next Priority
+
+Validate one application contract, study stability under noisy set-function
+values, distinguish sparse recovery from exact inversion, and seek independent
+expert review before a release decision.
+
+## Planned Foundations and Synthesis Cycle
+
+Sprints 051–100 are planned in `SPRINTS-051-100-PLAN.md`. They progress through
+application stability, averaging-operator foundations, canonical product-space
+decomposition, compatibility with the Boolean-lattice formulation, and a final
+synthesis-readiness audit.
+
+The Sprint-100 gate decides whether the reserved final theorem has been earned.
+It does not promise that the theorem will be stated, proved, or named by a
+particular date.
+
+Sprint-051 is complete: the feature-coalition application contract is Working.
+Sprint-052 will build null, additive, pure-order, monotone, and symmetric
+fixtures before any stability candidate is admitted.
+
+Sprints 052–100 are complete. C-010 through C-015 are Audited. The next cycle
+must seek a genuinely new consequence, independent expert review, and stronger
+application validation before reconsidering reserved final naming.

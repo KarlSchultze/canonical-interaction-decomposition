@@ -1,5 +1,29 @@
 # Changelog
 
+## Sprint-051 — 2026-07-25
+
+- Added the protocol-relative feature-coalition application contract.
+- Updated every required canonical checkpoint surface.
+- Updated and preserved the current working manuscript.
+- Admitted no theorem and created no release.
+
+## Sprint-100 — 2026-07-25
+
+- Completed every Sprint-052–100 canonical checkpoint package.
+- Added audited stability, product-space operator, orthogonal decomposition,
+  energy, naturality, and Möbius-compatibility exposition.
+- Recorded the dependent-measure boundary and classical-overlap assessment.
+- Deferred reserved final naming; no public release was created.
+
+## Sprint-050 — 2026-07-25
+
+- Completed incremental Sprint-021–050 checkpoint packages across every
+  required canonical surface.
+- Added bounded exposition of audited C-005 through C-009.
+- Added thirty historical manuscript snapshots and updated the current working
+  manuscript.
+- Retained research-draft status; no public release or final synthesis claim.
+
 ## Unreleased
 
 - Initialized the project architecture in Sprint-000.
