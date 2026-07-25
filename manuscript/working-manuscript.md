@@ -2,7 +2,7 @@
 
 ## Working Manuscript
 
-**Checkpoint:** Sprint-100
+**Checkpoint:** Sprint-150
 **Status:** Research draft; not a release
 **Promotion status:** Classical finite set-function results admitted for bounded supporting exposition; project-level synthesis deferred
 
@@ -265,6 +265,175 @@ classical conditional-expectation, ANOVA/Hoeffding, orthogonal-projection, and
 Möbius-inversion structures. The reserved final title remains deferred pending
 independent expert review and a genuinely new unifying consequence.
 
+## 16. Sprint-101 Classical Source Boundary
+
+The current C-005 through C-015 package is now mapped against four established
+traditions: incidence-algebra Möbius inversion, Hoeffding decomposition,
+conditional expectation as Hilbert-space projection, and functional-ANOVA
+variance decomposition. The closest matches are substantial:
+
+- C-005 and C-006 instantiate Boolean-lattice Möbius inversion.
+- C-011 supplies the product-space projection infrastructure.
+- C-012 and C-013 have the form of the classical independent-input
+  Hoeffding/functional-ANOVA component and energy decompositions.
+- C-010, C-014, and C-015 presently appear to be elementary or close classical
+  consequences of that infrastructure.
+
+This is a boundary finding, not an exact-equivalence verdict. Sprint-102 must
+compare notation, assumptions, component formulas, centering, and orthogonality
+line by line. Until then, the manuscript claims rigorous synthesis and explicit
+scope control, not priority for the underlying mathematics.
+
+## 17. Sprint-102 Exact Classical Translation
+
+For `N={1,...,d}` and independent coordinates `X=(X_i)`, the project operator
+has the classical meaning
+
+```text
+E_A f = E[f(X) | X_A].
+```
+
+Consequently,
+
+```text
+Pi_A f = sum over B contained in A
+         (-1)^(|A|-|B|) E[f(X) | X_B]
+```
+
+is exactly the Hoeffding/functional-ANOVA component indexed by `A`. The
+identity `E_AE_B=E_(A intersection B)` encodes product independence and can
+fail for dependent coordinates. Operator Möbius inversion and the classical
+ANOVA formula are therefore two descriptions of the same construction here.
+
+The energy terminology requires one qualification:
+
+```text
+||f||_2^2 = |E[f]|^2
+            + sum over nonempty A of ||Pi_A f||_2^2,
+
+Var(f) = sum over nonempty A of ||Pi_A f||_2^2.
+```
+
+Thus the full Parseval sum includes the constant component, whereas variance
+does not. C-011 through C-013 and C-015 are exact classical equivalences under
+the product-space hypotheses. C-010 and C-014 are elementary classical
+consequences. None is retained as a standalone novelty target.
+
+## 18. Sprints 103–110: Novelty Reset
+
+The claim-by-claim provenance audit found that C-010 through C-015 are direct
+classical results, elementary consequences, or a change of mathematical
+language. Candidate extensions through semilattices, approximate operators,
+and dependent measures were screened. The semilattice direction was retained
+for rigorous exposition but rejected as a novelty target; the other directions
+remain too under-specified to support claims. Sprint-110 therefore ended with
+a documented reset rather than an inflated synthesis claim.
+
+## 19. Finite Semilattice Projection Decomposition
+
+Let `L` be a finite meet-semilattice with greatest element `1`, and let `H` be
+a Hilbert space. Suppose self-adjoint operators `(E_x)_(x in L)` satisfy
+
+```text
+E_1 = I,
+E_x E_y = E_(x meet y).
+```
+
+If `mu_L` is the incidence-algebra Möbius function, define
+
+```text
+Q_x = sum over y <= x of mu_L(y,x) E_y.
+```
+
+Then
+
+```text
+E_x = sum over y <= x of Q_y,
+Q_x Q_y = 0 when x != y,
+Q_x^2 = Q_x,
+sum over x in L of Q_x = I.
+```
+
+Because the `Q_x` are self-adjoint idempotents, they are orthogonal
+projections. Their nonzero ranges give an orthogonal direct-sum decomposition
+of `H`, and Möbius inversion makes the family unique relative to the fixed
+filtration `(E_x)`.
+
+The Boolean case recovers the earlier product-space components. Chains produce
+filtration differences; partition lattices produce partition-indexed
+components; non-distributive examples show that distributivity is not needed.
+What is needed is the exact semilattice multiplication law.
+
+C-016 is Audited for bounded classical exposition. The construction is the
+operator image of the classical primitive-idempotent decomposition of a finite
+semilattice algebra, so it is not promoted as original mathematics.
+
+## 20. Approximate Operator Systems
+
+For arbitrary operators `(E_x)`, the formal components
+
+```text
+Q_x(E)=sum over y<=x of mu_L(y,x)E_y
+```
+
+always reconstruct the input family exactly by Möbius inversion. Approximation
+affects idempotence and orthogonality, not reconstruction.
+
+Suppose `(P_x)` is an exact self-adjoint system and
+`max_x||E_x-P_x||<=epsilon`. Define
+
+```text
+M_x=sum over y<=x of |mu_L(y,x)|.
+```
+
+Then C-017 gives
+
+```text
+||Q_x(E)-Q_x(P)|| <= M_x epsilon.
+```
+
+Writing `eta_x=M_x epsilon`, the idempotence defect is at most
+`3 eta_x+eta_x^2`, the adjoint defect at most `2 eta_x`, and distinct
+cross-components are bounded by `eta_x+eta_z+eta_x eta_z`.
+
+This theorem assumes a supplied exact reference system. Small internal defects
+alone are not claimed to produce a nearby exact representation.
+
+## 21. Dependent Information and Commuting Squares
+
+Let `(G_x)` be a finite semilattice of sub-sigma-algebras and
+`E_x=E[·|G_x]`. If
+
+```text
+E_xE_y=E_yE_x=E_(x meet y),
+```
+
+then C-018 applies C-016 to obtain an orthogonal Möbius decomposition.
+Dependence between named variables is allowed. For example,
+`X_1=(Z,U)` and `X_2=(Z,V)` are dependent through `Z`, yet their information
+projections form a diamond semilattice when `U` and `V` are conditionally
+independent given `Z`.
+
+The lattice of information, not a presumed Boolean feature lattice, determines
+the components. This construction has no automatic causal interpretation.
+
+## 22. Functorial Splitting
+
+For a fixed finite meet-semilattice, C-019 identifies exact self-adjoint
+projection representations with orthogonal semilattice-graded Hilbert spaces.
+Möbius inversion extracts the grades; zeta summation reconstructs the
+filtration. Every bounded intertwiner preserves each grade.
+
+For product systems,
+
+```text
+Q_(x,y)=Q_x tensor R_y.
+```
+
+Arbitrary restriction may merge omitted grades, and marginalization is
+functorial only when it is implemented by an intertwiner. This universal
+language is admitted as bounded classical exposition, not as a novelty claim.
+
 ## Checkpoint History
 
 - [Sprint-001](checkpoints/Sprint-001.md)
@@ -290,3 +459,10 @@ independent expert review and a genuinely new unifying consequence.
 - [Sprint-021](checkpoints/Sprint-021.md) through [Sprint-050](checkpoints/Sprint-050.md)
 - [Sprint-051](checkpoints/Sprint-051.md)
 - [Sprint-052](checkpoints/Sprint-052.md) through [Sprint-100](checkpoints/Sprint-100.md)
+- [Sprint-101](checkpoints/Sprint-101.md)
+- [Sprint-102](checkpoints/Sprint-102.md)
+- [Sprint-103](checkpoints/Sprint-103.md) through [Sprint-110](checkpoints/Sprint-110.md)
+- [Sprint-111](checkpoints/Sprint-111.md) through [Sprint-120](checkpoints/Sprint-120.md)
+- [Sprint-121](checkpoints/Sprint-121.md) through [Sprint-130](checkpoints/Sprint-130.md)
+- [Sprint-131](checkpoints/Sprint-131.md) through [Sprint-140](checkpoints/Sprint-140.md)
+- [Sprint-141](checkpoints/Sprint-141.md) through [Sprint-150](checkpoints/Sprint-150.md)

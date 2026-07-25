@@ -107,3 +107,32 @@ fixtures before any stability candidate is admitted.
 Sprints 052–100 are complete. C-010 through C-015 are Audited. The next cycle
 must seek a genuinely new consequence, independent expert review, and stronger
 application validation before reconsidering reserved final naming.
+
+## Planned Novelty and Extension Cycle
+
+Sprints 101–200 are planned in `SPRINTS-101-200-PLAN.md`. The cycle begins with
+a primary-source map of the classical boundary, then studies semilattice,
+approximate, dependent, universal, computational, quantitative, and applied
+extensions before attempting a genuinely new synthesis.
+
+Sprint-200 is a readiness decision, not a naming deadline. The reserved final
+theorem remains deferred unless every proof, novelty, countermodel,
+application, review, and monograph condition passes.
+
+Sprint-101 is complete: the primary-source map records a conservative
+classical-overlap boundary for C-005 through C-015. Sprint-102 will perform the
+exact notation-and-hypothesis translation before any novelty target is
+selected.
+
+Sprint-102 is complete: no C-010 through C-015 result survives as a standalone
+novelty target. Sprint-103 will audit normalization, centering, and uniqueness
+conventions across the primary sources.
+
+Sprints 103–110 are complete and the novelty-selection gate records a reset.
+Sprints 111–120 are complete: C-016 extends the projection decomposition to
+finite meet-semilattices, but the source audit identifies it as classical
+semilattice-algebra theory. Sprint-121 begins the approximate-operator arc.
+
+Sprints 121–150 are complete. The approximate, dependent-information, and
+universal-property gates admit C-017–C-019 for bounded exposition while
+deferring novelty. Sprint-151 begins the sparse-computation arc.

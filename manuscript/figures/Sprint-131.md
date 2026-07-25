@@ -1,0 +1,7 @@
+# Sprint-131 — Figure Review
+
+**Focus:** Dependence-failure taxonomy
+
+Classified duplicated, latent-overlap, noncommuting, and index-lattice failures.
+
+Closed as a research-draft checkpoint; no release or reserved final naming.

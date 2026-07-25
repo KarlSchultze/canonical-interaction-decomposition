@@ -14,6 +14,22 @@ Sprints 052–100 add the audited stability, averaging-operator, orthogonal
 decomposition, energy, naturality, and operator/Möbius compatibility package.
 The reserved final title remains deferred after the Sprint-100 readiness gate.
 
+Sprint-101 adds a primary-source map and conservatively classifies C-005 through
+C-015 as classical overlap or close classical consequence pending exact
+translation.
+
+Sprint-102 completes that translation: the operator package is classical
+Hoeffding/functional ANOVA under product independence, with the full Parseval
+sum distinguished from variance.
+
+Sprints 103–110 close with a documented novelty reset. Sprints 111–120 add the
+audited finite semilattice projection decomposition C-016, admitted only as
+bounded classical exposition.
+
+Sprints 121–150 add audited reference-relative perturbation bounds (C-017),
+meet-admissible dependent decompositions (C-018), and functorial splitting
+(C-019). These remain bounded classical exposition.
+
 This repository is the publication-facing home for the canonical interaction decomposition research program.
 
 ## Status

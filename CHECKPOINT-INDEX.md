@@ -28,6 +28,14 @@ Every listed sprint has a complete repository-wide checkpoint package.
 | Sprint-051 | [Snapshot](manuscript/checkpoints/Sprint-051.md) | Complete across all required surfaces |
 | Sprint-052–100 | [Sprint-100 snapshot](manuscript/checkpoints/Sprint-100.md) | Forty-nine incremental packages complete across all required surfaces |
 
+| Sprint-101 | [Snapshot](manuscript/checkpoints/Sprint-101.md) | Primary-source boundary complete across all required surfaces |
+| Sprint-102 | [Snapshot](manuscript/checkpoints/Sprint-102.md) | Exact classical translation complete across all required surfaces |
+| Sprint-103–110 | [Sprint-110 snapshot](manuscript/checkpoints/Sprint-110.md) | Novelty-selection arc completed with a documented reset |
+| Sprint-111–120 | [Sprint-120 snapshot](manuscript/checkpoints/Sprint-120.md) | Semilattice extension proved, audited, and classically delimited |
+| Sprint-121–130 | [Sprint-130 snapshot](manuscript/checkpoints/Sprint-130.md) | Approximate-operator arc completed |
+| Sprint-131–140 | [Sprint-140 snapshot](manuscript/checkpoints/Sprint-140.md) | Dependent-information arc completed |
+| Sprint-141–150 | [Sprint-150 snapshot](manuscript/checkpoints/Sprint-150.md) | Functorial-splitting arc completed |
+
 ## Package Directories
 
 - `manuscript/frontmatter/`
@@ -41,4 +49,4 @@ Every listed sprint has a complete repository-wide checkpoint package.
 - `releases/`
 - `solutions/`
 
-Each directory contains `Sprint-001.md` through `Sprint-100.md`.
+Each directory contains `Sprint-001.md` through `Sprint-150.md`.

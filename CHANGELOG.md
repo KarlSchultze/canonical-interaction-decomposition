@@ -1,5 +1,41 @@
 # Changelog
 
+## Sprints 121–150 — 2026-07-25
+
+- Added and audited C-017 reference-model perturbation bounds.
+- Added and audited C-018 for meet-admissible dependent information systems.
+- Added and audited C-019 functorial splitting and tensor compatibility.
+- Recorded near-exactness, restriction, semantic, and novelty limitations.
+- Updated every canonical checkpoint surface through Sprint-150.
+
+## Sprints 103–120 — 2026-07-25
+
+- Completed the direct-corollary and novelty-target audits.
+- Recorded a documented reset at Sprint-110.
+- Added D-031–D-034 and proved C-016 for finite meet-semilattice projection
+  systems.
+- Added Boolean, chain, partition, and non-distributive comparison cases.
+- Classified C-016 as audited classical exposition rather than novelty.
+- Updated every canonical surface through Sprint-120 without creating a
+  release.
+
+## Sprint-102 — 2026-07-25
+
+- Added the exact project-to-classical translation table.
+- Identified the product-space operator decomposition with classical
+  Hoeffding/functional ANOVA.
+- Clarified that variance excludes the empty-set constant component.
+- Updated every canonical surface without adding a theorem or release.
+
+## Sprint-101 — 2026-07-25
+
+- Added the primary-source map for C-005 through C-015.
+- Recorded a conservative classical-overlap classification and explicit search
+  limitations.
+- Updated every required canonical checkpoint surface and the working
+  manuscript.
+- Added no theorem, novelty claim, release, or reserved final naming.
+
 ## Sprint-051 — 2026-07-25
 
 - Added the protocol-relative feature-coalition application contract.
