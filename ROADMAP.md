@@ -1,5 +1,13 @@
 # Foundational Roadmap
 
+## Sprint-202 Position
+
+The review-and-voice cycle is complete. Gemini and Claude found no false
+theorem in C-016 through C-021, while identifying evidence, scope, and
+exposition gaps that were addressed or explicitly deferred.
+
+Sprints 203–300 are planned in `SPRINTS-203-300-PLAN.md`.
+
 ## Current Sequence
 
 1. Establish definitions and notation in the laboratory.
@@ -136,3 +144,34 @@ semilattice-algebra theory. Sprint-121 begins the approximate-operator arc.
 Sprints 121–150 are complete. The approximate, dependent-information, and
 universal-property gates admit C-017–C-019 for bounded exposition while
 deferring novelty. Sprint-151 begins the sparse-computation arc.
+
+Sprints 151–200 are complete. The computational, quantitative, application,
+synthesis, and final-readiness gates preserve C-020 and C-021 as bounded
+classical results and defer reserved final naming.
+
+## Planned Post-Gate Refinement
+
+- **Sprint-201:** obtain separate Gemini and Claude reviews, archive their
+  findings and disagreements, resolve actionable issues, and refine the entire
+  project.
+- **Sprint-202:** perform a second structural and prose refinement using only
+  `order-before-meaning/books/book1/reader/current/master.md`, the unified
+  current book, as the voice authority. Exclude earlier drafts, translations,
+  generated PDFs, public-site copy, and repository documentation from voice
+  inference. Preserve formulas, hypotheses, provenance, and claim status.
+
+After Sprint-202 genuinely closes, plan Sprints 203–300 immediately.
+
+## Standing Cycle-Opening Protocol
+
+At every hundred-sprint boundary:
+
+1. Sprint-`#01` obtains and archives separate Gemini and Claude reviews,
+   reconciles their findings, and refines the project in response.
+2. Sprint-`#02` restructures and rewords the project using only the unified
+   current *Order Before Meaning* manuscript as the voice authority.
+3. Mathematical statements, assumptions, provenance, and status labels remain
+   invariant unless separately justified by new mathematical evidence.
+4. After Sprint-`#02` passes the repository-wide closure gate, commit and push
+   both project repositories directly on `main`. Do not push between `#01` and
+   `#02`, open a pull request, rewrite history, or rename branches.

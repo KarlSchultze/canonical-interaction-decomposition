@@ -1,5 +1,24 @@
 # Changelog
 
+## Sprints 201–202 — 2026-07-25
+
+- Archived independent Gemini and Claude reviews and reconciled their findings.
+- Rebuilt the manuscript using only the unified current *Order Before Meaning*
+  manuscript as the voice authority.
+- Added visible C-016/C-017 proofs, \(M_3\), Möbius-amplification caveats,
+  explicit scope labels, bibliography anchors, and an application contract.
+- Planned Sprints 203–300.
+- Preserved the reserved-title deferral.
+
+## Sprints 151–200 — 2026-07-25
+
+- Added C-020 and a verified fast Boolean transform implementation.
+- Added C-021 and the parity obstruction to concentration-only decay.
+- Added two deterministic synthetic application validations.
+- Completed the synthesis attempt and final readiness audits.
+- Deferred reserved final naming and public release.
+- Updated every canonical checkpoint surface through Sprint-200.
+
 ## Sprints 121–150 — 2026-07-25
 
 - Added and audited C-017 reference-model perturbation bounds.

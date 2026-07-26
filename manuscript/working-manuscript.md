@@ -1,468 +1,577 @@
 # Canonical Interaction Decomposition
 
-## Working Manuscript
+## Working manuscript after Sprint-202
 
-**Checkpoint:** Sprint-150
-**Status:** Research draft; not a release
-**Promotion status:** Classical finite set-function results admitted for bounded supporting exposition; project-level synthesis deferred
+Karl Schultze
 
-This file is the current readable manuscript state. It includes status-labeled working material so progress is visible after each sprint. Inclusion here does not override laboratory audit or promotion decisions.
+Research draft
 
-## 1. Orientation
+---
 
-The project studies representations of a system-level object by indexed component contributions. The present framework is deliberately abstract and finite. Its immediate purpose is to make definitions, assumptions, proof obligations, and limitations explicit before broader construction, uniqueness, approximation, or application claims are attempted.
+## Preface
 
-## 2. Finite Working Baseline
+This manuscript began with a simple question.
 
-The definitions in this section have **Working** status.
+When a system is built from many possible coalitions, can its total response be
+separated into the part carried by each coalition?
 
-Let `F` be a field, `V` a vector space over `F`, and `N` a finite set of interaction labels. Write `P(N)` for the power set of `N`.
+The first answer is algebraic. A table indexed by subsets can be inverted. The
+second answer is geometric. Under the right projection law, the recovered
+pieces are orthogonal. The third answer is more cautious. Once the law is only
+approximate, or once the table is interpreted causally, the conclusions change.
 
-A **system value** is an element `u` of `V`. An **interaction index** is a subset `A` of `N`; its order is `|A|`. A **component family** is a family
+The distinction matters.
 
-```text
-(u_A)_(A in P(N))
-```
+This is a research draft, not a declaration of a new grand theorem. Its purpose
+is to place the exact results, their limits, and the unresolved questions in
+one readable line of thought. The strongest claims are proved here or reduced
+to explicit assumptions. Claims of novelty remain open until the literature
+record is complete.
 
-with each `u_A` in `V`.
+The presentation is modest on purpose. We begin with the finite Boolean case,
+where every step can be seen. Then we move to finite meet-semilattices,
+dependent information, stability, computation, and approximation.
 
-The component family is an **exact interaction decomposition** of `u` when
+---
 
-```text
-u = sum over A in P(N) of u_A.
-```
+## 1. The question before the notation
 
-This is only a reconstruction condition. It does not provide a construction rule or imply existence, uniqueness, or canonicity.
+Let \(I\) be a finite set of labels. For every coalition \(A\subseteq I\), we
+observe a value \(F(A)\).
 
-For any retained index family `K` contained in `P(N)`, define the truncation and remainder by
+The value \(F(A)\) may be a number, a vector, a function, or an operator. At
+first, its meaning does not matter. What matters is the order supplied by
+containment: every smaller coalition sits below every larger one.
 
-```text
-t_K = sum over A in K of u_A
-r_K = u - t_K.
-```
+We seek components \(D(A)\) satisfying
 
-For a nonnegative integer `k`, the order-`k` retained family is
+\[
+F(A)=\sum_{B\subseteq A}D(B).
+\]
 
-```text
-K_k = { A in P(N) : |A| <= k }.
-```
+This says that the value at \(A\) contains exactly the contributions indexed by
+its subcoalitions. The question is whether those contributions are determined,
+and what additional structure they inherit.
 
-## 3. Internally Audited Candidate
+---
 
-### C-001: Finite truncation remainder identity
+## 2. Boolean inversion
 
-**Laboratory status:** Audited
-**Canonical promotion:** Deferred
+The answer to the first question is Möbius inversion:
 
-Assume `(u_A)_(A in P(N))` is an exact interaction decomposition of `u`. Then every retained index family `K` satisfies
+\[
+D(A)=\sum_{B\subseteq A}(-1)^{|A|-|B|}F(B).
+\]
 
-```text
-r_K = sum over A in P(N) \setminus K of u_A.
-```
+### Theorem 2.1 — exact reconstruction and uniqueness
 
-#### Proof
+For every function \(F:2^I\to V\) into an abelian group \(V\), the displayed
+formula defines the unique family \(D\) for which
 
-Because `N` is finite, `P(N)` is finite. The sets `K` and `P(N) \setminus K` are disjoint and have union `P(N)`. Exact reconstruction therefore gives
+\[
+F(A)=\sum_{B\subseteq A}D(B)
+\]
 
-```text
-u
-= sum over A in K of u_A
-  + sum over A in P(N) \setminus K of u_A.
-```
+holds for every \(A\subseteq I\).
 
-The first sum is `t_K`. Subtracting `t_K` in the vector space `V` and using `r_K = u - t_K` gives the stated identity.
+### Proof
 
-#### Evidence and limitations
+Substitute the formula for \(D\):
 
-The proof discharged obligations O-001 through O-003. A deterministic counterexample search also passed 834 rational-vector cases, but that computation was not used as deductive proof.
+\[
+\sum_{B\subseteq A}D(B)
+=
+\sum_{B\subseteq A}\sum_{C\subseteq B}
+(-1)^{|B|-|C|}F(C).
+\]
 
-The result assumes an exact decomposition and does not establish that one exists, is unique, is canonical, approximates well, or models any particular domain. The audit was artifact-level rather than independent human peer review.
+For fixed \(C\subseteq A\), its coefficient is
 
-## 4. Unresolved Foundations
+\[
+\sum_{C\subseteq B\subseteq A}(-1)^{|B|-|C|}
+=(1-1)^{|A|-|C|}.
+\]
 
-The original abstract model remains illustrative. The finite set-function
-extension now supplies one explicit construction, but the manuscript does not
-yet settle:
+This is \(1\) when \(C=A\) and \(0\) otherwise. Reconstruction follows.
+Uniqueness follows by induction over \(|A|\), or by applying the same inverse
+to any second reconstruction.
 
-- whether that construction is appropriate beyond the fixed subset-sum model;
-- which application semantics justify treating coefficients as interactions;
-- how stable the coefficients are under noisy or estimated set-function data;
-- when sparse recovery is preferable to exact inversion;
-- which stronger approximation estimates hold under additional structure; or
-- what independent expert review is required before release.
+Nothing probabilistic has been used. Nothing causal has been used. This is an
+identity on a finite partially ordered set.
 
-## 5. Construction Rules under Investigation
+---
 
-Weighted allocation sets `u_A = alpha_A u` for scalars summing to one. Indexed direct-sum structure yields coordinate components. Baseline allocation places all of `u` in one chosen component. These are working illustrative rules and depend on explicit extra data.
+## 3. What the algebra does not say
 
-### Candidate C-002
+The formula always produces a unique component table. It does not, by itself,
+make the components orthogonal. It does not make them statistical interaction
+parameters. It does not identify causal effects.
 
-Given scalars `alpha_A` whose finite sum is one, define `u_A = alpha_A u`. Factoring `u` from the finite sum proves exact reconstruction. C-002 is Audited and E-002 passed 16 rational cases. Promotion is deferred because the weights are arbitrary extra data.
+Those conclusions require more structure.
 
-## 6. Uniqueness and Identifiability
+This separation is easy to lose because the same alternating sum appears in
+several subjects. Similar notation does not make the interpretations
+interchangeable.
 
-Exact reconstruction alone is generally non-unique: adding a nonzero vector to one component and subtracting it from another preserves the total. Uniqueness is therefore studied relative to explicit direct-sum admissibility data.
+---
 
-C-003 states that a supplied indexed direct-sum structure gives exactly one admissible exact component family. It is Audited and classified Temporary because it restates the supplied structural assumption.
+## 4. Product spaces and conditional expectation
 
-## 7. Finite Approximation Bound
+Let
 
-When `V` is normed, C-004 states
+\[
+(\Omega,\mathcal F,\mathbb P)
+=
+\prod_{i\in I}(\Omega_i,\mathcal F_i,\mathbb P_i)
+\]
 
-```text
-||r_K|| <= sum over A in P(N) \setminus K of ||u_A||.
-```
+be a finite product probability space, and let \(f\in L^2(\Omega)\). For
+\(A\subseteq I\), define
 
-The proof applies the finite triangle inequality to C-001. C-004 is Audited and classified Illustrative; E-004 passed 1022 rational cases.
+\[
+E_Af=\mathbb E[f\mid \sigma(X_i:i\in A)].
+\]
 
-## 8. Promotion Gate
+Independence gives the projection law
 
-Sprint-010 deferred promotion pending stable definitions, model-scope confirmation, independent human review, and stable canonical exposition. Until those conditions are met, Sections 2–3 remain visible working material rather than release-ready canonical mathematics.
+\[
+E_AE_B=E_{A\cap B}.
+\]
 
-Sprint-011 obtained external AI review. The reviewer confirmed C-001, found no blocking or major issue, recommended explicit set-difference notation, and classified the finite model as Illustrative. AI review is not human peer review.
+Now define
 
-Sprint-020 external AI and integrated audit confirmed C-003 and C-004 but found neither suitable for canonical promotion. The central unresolved need is a non-arbitrary, domain-justified construction principle.
-
-## 9. Finite Set Functions and Möbius Components
-
-Let `N` be finite and let `f : P(N) -> V` be a vector-valued set function.
-For every `A contained in N`, define
-
-```text
-m_f(A) = sum over B contained in A of (-1)^(|A|-|B|) f(B).
-```
-
-This is the classical Boolean-lattice Möbius transform. It supplies a
-non-arbitrary coefficient rule once the subset order and empty-set baseline
-are fixed. The manuscript makes no novelty claim for this construction.
-
-### 9.1 Reconstruction and uniqueness
-
-For every `S contained in N`, finite binomial cancellation gives
-
-```text
-f(S) = sum over A contained in S of m_f(A).
-```
-
-The coefficients are unique among families satisfying this subset-sum
-reconstruction rule. This is transform-relative uniqueness, not a claim that
-all applications must adopt the rule.
-
-### 9.2 Order truncation
-
-At the full set, retain coefficients with `|A| <= k`. The remainder is the
-sum of coefficients above order `k`; in a normed codomain its norm is at most
-the sum of their norms. This is a finite triangle-inequality bound and does not
-provide an asymptotic convergence rate.
-
-### 9.3 Relabeling and finite differences
-
-The coefficient rule commutes with bijective relabeling of the ground set.
-Moreover, `m_f(A)` equals the iterated finite difference `Delta_A f(empty)`
-under the stated sign convention. Neither fact supplies causal semantics.
-
-### 9.4 Worked example and limitations
-
-The audited example on three labels has a baseline, three singleton terms, one
-pair term, and one triple term. It demonstrates recovery and truncation while
-keeping interpretation explicitly illustrative. C-005 through C-009 are
-Audited and available for bounded supporting exposition. Independent human
-review, a validated application contract, stability under noisy data, and any
-broader synthesis remain unresolved.
-
-## 10. Working Application Contract
-
-Let `N` be a finite feature set, `x` a fixed target, and `P` a complete
-coalition-evaluation protocol. The protocol defines
-
-```text
-v_P,x : P(N) -> V,
-```
-
-where `v_P,x(S)` is the reported output when coalition `S` is evaluated at
-`x`. The protocol must specify how absent features are handled, including any
-fixed reference values or reference distribution.
-
-The coefficient
-
-```text
-m_P,x(A)
-= sum over B contained in A
-  (-1)^(|A|-|B|) v_P,x(B)
-```
-
-is a protocol-relative algebraic interaction. It is not, without additional
-assumptions, a causal effect, an intrinsic model property, a statistical
-interaction parameter, or a measure of practical importance.
-
-This contract has Working status. Sprint-051 admitted no theorem and promoted
-no application conclusion.
-
-## 11. Finite Stability
-
-If two finite set functions differ by at most `delta` uniformly, their
-coefficient on `A` differs by at most
-
-```text
-2^|A| delta.
-```
-
-The factor follows from the `2^|A|` alternating terms and is sharp for scalar
-data. Stability is therefore finite and explicit but deteriorates
-exponentially with interaction order.
-
-## 12. Averaging-Operator Foundations
-
-Let `X=product_i X_i` carry a finite product probability measure and let
-`H=L^2(X)`. For `A contained in N`, `E_A` retains coordinates in `A`
-and averages the complement. The audited operator algebra is
-
-```text
-E_A E_B = E_(A intersection B).
-```
-
-Each `E_A` is a self-adjoint projection. Product independence is essential;
-an explicit perfectly dependent two-coordinate model violates the intersection
-composition law.
-
-## 13. Canonical Orthogonal Components
-
-Define
-
-```text
-Pi_A = sum over B contained in A
-       (-1)^(|A|-|B|) E_B.
-```
-
-The `Pi_A` are mutually orthogonal projections summing to the identity.
-Every `f in H` therefore has the unique expansion
-
-```text
-f = sum over A contained in N of Pi_A f,
-```
-
-with Parseval identity and exact order-tail energy decomposition. The
-construction is canonical relative to the product measure and its
-coordinate-retention operators.
-
-## 14. Operator/Möbius Bridge
-
-For fixed `f`, the Hilbert-valued set function `F_f(A)=E_Af` has Möbius
-coefficient
-
-```text
-m_F(A)=Pi_Af.
-```
-
-Thus the operator and Boolean-lattice formulations are exactly compatible.
-Measure-preserving relabelings transport the components naturally.
-
-## 15. Sprint-100 Readiness Decision
-
-C-010 through C-015 are Audited and suitable for bounded canonical
-exposition. The synthesis is rigorous, but it substantially organizes
-classical conditional-expectation, ANOVA/Hoeffding, orthogonal-projection, and
-Möbius-inversion structures. The reserved final title remains deferred pending
-independent expert review and a genuinely new unifying consequence.
-
-## 16. Sprint-101 Classical Source Boundary
-
-The current C-005 through C-015 package is now mapped against four established
-traditions: incidence-algebra Möbius inversion, Hoeffding decomposition,
-conditional expectation as Hilbert-space projection, and functional-ANOVA
-variance decomposition. The closest matches are substantial:
-
-- C-005 and C-006 instantiate Boolean-lattice Möbius inversion.
-- C-011 supplies the product-space projection infrastructure.
-- C-012 and C-013 have the form of the classical independent-input
-  Hoeffding/functional-ANOVA component and energy decompositions.
-- C-010, C-014, and C-015 presently appear to be elementary or close classical
-  consequences of that infrastructure.
-
-This is a boundary finding, not an exact-equivalence verdict. Sprint-102 must
-compare notation, assumptions, component formulas, centering, and orthogonality
-line by line. Until then, the manuscript claims rigorous synthesis and explicit
-scope control, not priority for the underlying mathematics.
-
-## 17. Sprint-102 Exact Classical Translation
-
-For `N={1,...,d}` and independent coordinates `X=(X_i)`, the project operator
-has the classical meaning
-
-```text
-E_A f = E[f(X) | X_A].
-```
-
-Consequently,
-
-```text
-Pi_A f = sum over B contained in A
-         (-1)^(|A|-|B|) E[f(X) | X_B]
-```
-
-is exactly the Hoeffding/functional-ANOVA component indexed by `A`. The
-identity `E_AE_B=E_(A intersection B)` encodes product independence and can
-fail for dependent coordinates. Operator Möbius inversion and the classical
-ANOVA formula are therefore two descriptions of the same construction here.
-
-The energy terminology requires one qualification:
-
-```text
-||f||_2^2 = |E[f]|^2
-            + sum over nonempty A of ||Pi_A f||_2^2,
-
-Var(f) = sum over nonempty A of ||Pi_A f||_2^2.
-```
-
-Thus the full Parseval sum includes the constant component, whereas variance
-does not. C-011 through C-013 and C-015 are exact classical equivalences under
-the product-space hypotheses. C-010 and C-014 are elementary classical
-consequences. None is retained as a standalone novelty target.
-
-## 18. Sprints 103–110: Novelty Reset
-
-The claim-by-claim provenance audit found that C-010 through C-015 are direct
-classical results, elementary consequences, or a change of mathematical
-language. Candidate extensions through semilattices, approximate operators,
-and dependent measures were screened. The semilattice direction was retained
-for rigorous exposition but rejected as a novelty target; the other directions
-remain too under-specified to support claims. Sprint-110 therefore ended with
-a documented reset rather than an inflated synthesis claim.
-
-## 19. Finite Semilattice Projection Decomposition
-
-Let `L` be a finite meet-semilattice with greatest element `1`, and let `H` be
-a Hilbert space. Suppose self-adjoint operators `(E_x)_(x in L)` satisfy
-
-```text
-E_1 = I,
-E_x E_y = E_(x meet y).
-```
-
-If `mu_L` is the incidence-algebra Möbius function, define
-
-```text
-Q_x = sum over y <= x of mu_L(y,x) E_y.
-```
+\[
+Q_A=\sum_{B\subseteq A}(-1)^{|A|-|B|}E_B.
+\]
 
 Then
 
-```text
-E_x = sum over y <= x of Q_y,
-Q_x Q_y = 0 when x != y,
-Q_x^2 = Q_x,
-sum over x in L of Q_x = I.
-```
+\[
+f_A=Q_Af
+\]
 
-Because the `Q_x` are self-adjoint idempotents, they are orthogonal
-projections. Their nonzero ranges give an orthogonal direct-sum decomposition
-of `H`, and Möbius inversion makes the family unique relative to the fixed
-filtration `(E_x)`.
+is the usual Hoeffding, or functional-ANOVA, component.
 
-The Boolean case recovers the earlier product-space components. Chains produce
-filtration differences; partition lattices produce partition-indexed
-components; non-distributive examples show that distributivity is not needed.
-What is needed is the exact semilattice multiplication law.
+The Boolean inversion from Section 2 has become an operator decomposition.
+Because the conditional expectations are commuting orthogonal projections,
 
-C-016 is Audited for bounded classical exposition. The construction is the
-operator image of the classical primitive-idempotent decomposition of a finite
-semilattice algebra, so it is not promoted as original mathematics.
+\[
+Q_AQ_B=0\quad(A\ne B),\qquad
+Q_A^2=Q_A,\qquad
+\sum_{A\subseteq I}Q_A=I.
+\]
 
-## 20. Approximate Operator Systems
+Therefore
 
-For arbitrary operators `(E_x)`, the formal components
+\[
+f=\sum_{A\subseteq I}f_A
+\]
 
-```text
-Q_x(E)=sum over y<=x of mu_L(y,x)E_y
-```
+orthogonally in \(L^2\), and
 
-always reconstruct the input family exactly by Möbius inversion. Approximation
-affects idempotence and orthogonality, not reconstruction.
+\[
+\|f\|_2^2=\sum_{A\subseteq I}\|f_A\|_2^2.
+\]
 
-Suppose `(P_x)` is an exact self-adjoint system and
-`max_x||E_x-P_x||<=epsilon`. Define
+The variance identity omits the constant term:
 
-```text
-M_x=sum over y<=x of |mu_L(y,x)|.
-```
+\[
+\operatorname{Var}(f)
+=
+\sum_{\varnothing\ne A\subseteq I}\|f_A\|_2^2.
+\]
 
-Then C-017 gives
+That small distinction is worth stating. Parseval measures the full energy.
+Variance measures the energy after the mean is removed.
 
-```text
-||Q_x(E)-Q_x(P)|| <= M_x epsilon.
-```
+---
 
-Writing `eta_x=M_x epsilon`, the idempotence defect is at most
-`3 eta_x+eta_x^2`, the adjoint defect at most `2 eta_x`, and distinct
-cross-components are bounded by `eta_x+eta_z+eta_x eta_z`.
+## 5. The finite semilattice theorem
 
-This theorem assumes a supplied exact reference system. Small internal defects
-alone are not claimed to produce a nearby exact representation.
+The Boolean lattice is not the only ordered domain on which the construction
+works.
 
-## 21. Dependent Information and Commuting Squares
+Let \(L\) be a finite meet-semilattice with top element \(1\). Let
+\(\{E_x:x\in L\}\) be bounded operators on a Hilbert space \(H\) such that
 
-Let `(G_x)` be a finite semilattice of sub-sigma-algebras and
-`E_x=E[·|G_x]`. If
+\[
+E_x^*=E_x,\qquad E_1=I,\qquad E_xE_y=E_{x\wedge y}.
+\]
 
-```text
-E_xE_y=E_yE_x=E_(x meet y),
-```
+Write \(\mu\) for the Möbius function of \(L\), and define
 
-then C-018 applies C-016 to obtain an orthogonal Möbius decomposition.
-Dependence between named variables is allowed. For example,
-`X_1=(Z,U)` and `X_2=(Z,V)` are dependent through `Z`, yet their information
-projections form a diamond semilattice when `U` and `V` are conditionally
-independent given `Z`.
+\[
+Q_x=\sum_{y\le x}\mu(y,x)E_y.
+\]
 
-The lattice of information, not a presumed Boolean feature lattice, determines
-the components. This construction has no automatic causal interpretation.
+### Theorem 5.1 — finite semilattice splitting (C-016)
 
-## 22. Functorial Splitting
+The operators \(Q_x\) are pairwise orthogonal projections and
 
-For a fixed finite meet-semilattice, C-019 identifies exact self-adjoint
-projection representations with orthogonal semilattice-graded Hilbert spaces.
-Möbius inversion extracts the grades; zeta summation reconstructs the
-filtration. Every bounded intertwiner preserves each grade.
+\[
+E_x=\sum_{y\le x}Q_y,\qquad
+\sum_{x\in L}Q_x=I.
+\]
 
-For product systems,
+### Proof
 
-```text
-Q_(x,y)=Q_x tensor R_y.
-```
+First, \(E_x^2=E_x\), and the product law makes the entire family commute.
+Thus the \(E_x\) are commuting orthogonal projections.
 
-Arbitrary restriction may merge omitted grades, and marginalization is
-functorial only when it is implemented by an intertwiner. This universal
-language is admitted as bounded classical exposition, not as a novelty claim.
+On every joint eigenspace, each \(E_x\) acts by either \(0\) or \(1\). For a
+nonzero vector \(v\) in such a space, let
 
-## Checkpoint History
+\[
+S(v)=\{x\in L:E_xv=v\}.
+\]
 
-- [Sprint-001](checkpoints/Sprint-001.md)
-- [Sprint-002](checkpoints/Sprint-002.md)
-- [Sprint-003](checkpoints/Sprint-003.md)
-- [Sprint-004](checkpoints/Sprint-004.md)
-- [Sprint-005](checkpoints/Sprint-005.md)
-- [Sprint-006](checkpoints/Sprint-006.md)
-- [Sprint-007](checkpoints/Sprint-007.md)
-- [Sprint-008](checkpoints/Sprint-008.md)
-- [Sprint-009](checkpoints/Sprint-009.md)
-- [Sprint-010](checkpoints/Sprint-010.md)
-- [Sprint-011](checkpoints/Sprint-011.md)
-- [Sprint-012](checkpoints/Sprint-012.md)
-- [Sprint-013](checkpoints/Sprint-013.md)
-- [Sprint-014](checkpoints/Sprint-014.md)
-- [Sprint-015](checkpoints/Sprint-015.md)
-- [Sprint-016](checkpoints/Sprint-016.md)
-- [Sprint-017](checkpoints/Sprint-017.md)
-- [Sprint-018](checkpoints/Sprint-018.md)
-- [Sprint-019](checkpoints/Sprint-019.md)
-- [Sprint-020](checkpoints/Sprint-020.md)
-- [Sprint-021](checkpoints/Sprint-021.md) through [Sprint-050](checkpoints/Sprint-050.md)
-- [Sprint-051](checkpoints/Sprint-051.md)
-- [Sprint-052](checkpoints/Sprint-052.md) through [Sprint-100](checkpoints/Sprint-100.md)
-- [Sprint-101](checkpoints/Sprint-101.md)
-- [Sprint-102](checkpoints/Sprint-102.md)
-- [Sprint-103](checkpoints/Sprint-103.md) through [Sprint-110](checkpoints/Sprint-110.md)
-- [Sprint-111](checkpoints/Sprint-111.md) through [Sprint-120](checkpoints/Sprint-120.md)
-- [Sprint-121](checkpoints/Sprint-121.md) through [Sprint-130](checkpoints/Sprint-130.md)
-- [Sprint-131](checkpoints/Sprint-131.md) through [Sprint-140](checkpoints/Sprint-140.md)
-- [Sprint-141](checkpoints/Sprint-141.md) through [Sprint-150](checkpoints/Sprint-150.md)
+The set is nonempty because \(E_1=I\), and it is closed under meets. Since
+\(L\) is finite, \(S(v)\) has a least element \(x_0(v)\). The product law then
+shows
+
+\[
+E_xv=v\quad\Longleftrightarrow\quad x_0(v)\le x.
+\]
+
+Möbius inversion on this principal up-set gives
+
+\[
+Q_xv=
+\begin{cases}
+v,&x=x_0(v),\\
+0,&x\ne x_0(v).
+\end{cases}
+\]
+
+So each joint eigenspace belongs to exactly one \(Q_x\). Orthogonality,
+idempotence, reconstruction, and completeness follow.
+
+### A non-distributive example
+
+Consider the diamond \(M_3=\{0,a,b,c,1\}\), where the three distinct atoms have
+pairwise meet \(0\). Choose an orthogonal grading
+
+\[
+H=H_0\oplus H_a\oplus H_b\oplus H_c\oplus H_1
+\]
+
+and let \(E_x\) project onto the sum of \(H_y\) with \(y\le x\).
+
+Here
+
+\[
+\mu(0,1)=2,
+\]
+
+and
+
+\[
+Q_1=E_1-E_a-E_b-E_c+2E_0.
+\]
+
+The coefficient \(2\) cannot occur in the Boolean formula. It is a visible
+reminder that the abstract theorem is not merely subset notation in disguise.
+
+---
+
+## 6. Exactness and stability
+
+An exact theorem should not be mistaken for an automatic approximation
+theorem.
+
+Suppose \(\{P_x\}\) is an exact system from Section 5 and \(\{E_x\}\) is a
+nearby family satisfying
+
+\[
+\|E_y-P_y\|\le\varepsilon_y.
+\]
+
+Let
+
+\[
+Q_x(E)=\sum_{y\le x}\mu(y,x)E_y,\qquad
+Q_x(P)=\sum_{y\le x}\mu(y,x)P_y,
+\]
+
+and put
+
+\[
+\eta_x=\sum_{y\le x}|\mu(y,x)|\varepsilon_y.
+\]
+
+Then
+
+\[
+\|Q_x(E)-Q_x(P)\|\le\eta_x.
+\]
+
+If every \(\varepsilon_y\le\varepsilon\), this becomes
+
+\[
+\|Q_x(E)-Q_x(P)\|\le M_x\varepsilon,
+\qquad
+M_x=\sum_{y\le x}|\mu(y,x)|.
+\]
+
+The quantity \(M_x\) is part of the result, not a harmless constant. It may
+grow quickly with the interval \([0,x]\). No rank-only or dimension-free bound
+is assumed here. In the \(M_3\) example, \(M_1=6\).
+
+### Theorem 6.1 — reference-relative defect bounds (C-017)
+
+With \(\Delta_x=Q_x(E)-Q_x(P)\), one has
+
+\[
+\|Q_x(E)^2-Q_x(E)\|\le 3\eta_x+\eta_x^2,
+\]
+
+\[
+\|Q_x(E)^*-Q_x(E)\|\le 2\eta_x,
+\]
+
+and, for \(x\ne z\),
+
+\[
+\|Q_x(E)Q_z(E)\|
+\le
+\eta_x+\eta_z+\eta_x\eta_z.
+\]
+
+### Proof
+
+Since \(Q_x(P)\) is a projection,
+
+\[
+Q_x(E)^2-Q_x(E)
+=
+Q_x(P)\Delta_x+\Delta_xQ_x(P)+\Delta_x^2-\Delta_x.
+\]
+
+Taking norms gives the first bound. The identity
+
+\[
+Q_x(E)^*-Q_x(E)=\Delta_x^*-\Delta_x
+\]
+
+gives the second. For \(x\ne z\), exact orthogonality yields
+
+\[
+Q_x(E)Q_z(E)
+=
+Q_x(P)\Delta_z+\Delta_xQ_z(P)+\Delta_x\Delta_z,
+\]
+
+which gives the third.
+
+These estimates do not claim sharp constants. They describe what is inherited
+from a chosen exact reference system. Without such a reference, small local
+defects do not automatically produce a nearby global decomposition.
+
+---
+
+## 7. Dependent information
+
+Independence is one way to obtain the meet law. It is not the only way.
+
+Work on a finite probability space
+\((\Omega,\mathcal F,\mathbb P)\). Let \(L\) be a finite meet-semilattice, and
+associate to every \(x\in L\) a sub-\(\sigma\)-algebra \(\mathcal G_x\), with
+\(\mathcal G_1=\mathcal F\). Define
+
+\[
+E_xf=\mathbb E[f\mid\mathcal G_x].
+\]
+
+### Admissibility condition
+
+The family is meet-admissible when
+
+\[
+E_xE_y=E_yE_x=E_{x\wedge y}
+\]
+
+for every \(x,y\in L\).
+
+Under this condition, Theorem 5.1 applies without change. This is C-018.
+
+The condition is an assumption to verify, not a consequence of arbitrary
+dependence. A two-extension diamond with a shared latent variable supplies a
+small exact example. Systems with three or more dependent extensions remain a
+separate validation problem. Until they are tested, the application claim is
+limited accordingly.
+
+The decomposition is geometric. It is not automatically causal, and it is not
+automatically a standard statistical interaction parameter.
+
+---
+
+## 8. Splitting and functoriality
+
+There are two equivalent ways to describe an exact system.
+
+One begins with projections \(\{E_x\}\) satisfying the meet law and recovers
+\(\{Q_x\}\) by Möbius inversion. The other begins with an orthogonal
+\(L\)-grading \(\{Q_x\}\) and defines
+
+\[
+E_x=\sum_{y\le x}Q_y.
+\]
+
+These constructions undo one another. This is the content of C-019.
+Compatible isometries carry each graded piece to the corresponding graded
+piece, and tensor products preserve the construction under the natural product
+indexing.
+
+Restriction deserves care. Passing to a smaller indexing domain can merge
+components. It need not preserve their original labels one by one.
+
+This categorical language organizes the theorem. It does not add a novelty
+claim by itself.
+
+---
+
+## 9. Computation
+
+For a Boolean lattice with \(d=|I|\), a direct evaluation of every alternating
+sum visits \(3^d\) pairs \((B,A)\) with \(B\subseteq A\).
+
+The fast subset transform computes the full Möbius inversion in
+
+\[
+O(d2^d)
+\]
+
+arithmetic operations and \(O(2^d)\) storage. This is C-020.
+
+For an unrestricted table presented by an oracle, exact recovery of every
+component still requires reading all \(2^d\) input values in the worst case.
+The fast transform removes avoidable repeated work; it does not remove the
+exponential size of the full table.
+
+---
+
+## 10. Approximation by interaction order
+
+In the Boolean product setting, define
+
+\[
+f_{\le r}=\sum_{|A|\le r}Q_Af.
+\]
+
+Orthogonality gives
+
+\[
+\|f-f_{\le r}\|_2^2
+=
+\sum_{|A|>r}\|Q_Af\|_2^2.
+\]
+
+If
+
+\[
+\|Q_Af\|_2^2\le C\rho^{|A|}
+\qquad(0<\rho<1),
+\]
+
+then
+
+\[
+\|f-f_{\le r}\|_2^2
+\le
+C\sum_{j=r+1}^{d}\binom dj\rho^j.
+\]
+
+This is C-021. It is explicitly a Boolean-lattice corollary. No arbitrary
+semilattice version is asserted.
+
+The decay premise is essential. A parity function may place all nonconstant
+energy at the highest order, so low-order truncation can fail completely.
+
+---
+
+## 11. Applications and their contract
+
+A worked application is not validated merely because the code runs.
+
+Every application should state:
+
+1. the ordered domain and its meet operation;
+2. the meaning of each observation operator;
+3. the exact or approximate law being tested;
+4. the norm and tolerance used;
+5. a reconstruction check;
+6. an orthogonality or defect check;
+7. a negative control or counterexample;
+8. an interpretation boundary;
+9. an independent data or model source when the claim is empirical.
+
+The current repository contains deterministic and synthetic checks. Those
+support implementation correctness. They do not yet provide independent
+empirical validation.
+
+---
+
+## 12. What has been established
+
+The project now has a coherent mathematical core:
+
+- exact Möbius reconstruction on finite Boolean lattices;
+- orthogonal Hoeffding decomposition on product spaces;
+- exact splitting for finite meet-semilattice projection systems;
+- reference-relative stability bounds with visible Möbius amplification;
+- a conditional-expectation realization under an explicit commuting-square
+  law;
+- an equivalent grading formulation;
+- a fast Boolean transform; and
+- a conditional Boolean tail estimate with a sharp warning about its premise.
+
+Two independent AI reviewers examined the Sprint-200 packet during Sprint-201.
+Neither found a false theorem in C-016–C-021. Their agreement is useful
+evidence, but it is not a substitute for a literature audit or expert review.
+
+The remaining questions are also clear:
+
+- How large can the relevant Möbius row norms become in useful domains?
+- Which dependent information systems satisfy the meet law beyond the smallest
+  examples?
+- Which parts of the semilattice stability package are already in the
+  literature?
+- Can a real application survive the full validation contract?
+- Is there a synthesis result strong and distinctive enough to justify the
+  reserved final title?
+
+The last question remains open.
+
+---
+
+## 13. Editorial status
+
+Sprint-201 archived the Gemini and Claude reviews separately and recorded a
+single disposition for every shared concern.
+
+Sprint-202 then rebuilt this manuscript around one path: observation, exact
+algebra, geometry, abstraction, approximation, application, and limits. The
+voice reference was only the unified current manuscript of *Order Before
+Meaning*. Earlier drafts, translations, PDFs, public copy, and repository
+documentation were excluded.
+
+This manuscript is the current canonical reading copy after Sprint-202.
+
+---
+
+## References
+
+- W. Hoeffding, “A Class of Statistics with Asymptotically Normal
+  Distribution,” *Annals of Mathematical Statistics* 19 (1948), 293–325.
+- B. Efron and C. Stein, “The Jackknife Estimate of Variance,” *Annals of
+  Statistics* 9 (1981), 586–596. DOI: 10.1214/aos/1176345462.
+- G.-C. Rota, “On the Foundations of Combinatorial Theory I. Theory of Möbius
+  Functions,” *Zeitschrift für Wahrscheinlichkeitstheorie* 2 (1964), 340–368.
+- S. L. Lauritzen, *Graphical Models*, Oxford University Press, 1996. Used as
+  background for conditional-independence and decomposable-model language;
+  it is not cited as a source of Theorem 5.1.
+
+The source audit for finite semilattice primitive idempotents, commuting-square
+systems, and the quantitative bounds in C-017 remains incomplete. The
+bibliography therefore records confirmed anchors without pretending to settle
+the novelty question.

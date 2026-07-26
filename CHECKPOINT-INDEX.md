@@ -1,5 +1,8 @@
 # Canonical Sprint Checkpoint Index
 
+- Sprint-202 — full voice, structure, proof, and evidence refinement
+- Sprint-201 — independent Gemini and Claude review
+
 Every listed sprint has a complete repository-wide checkpoint package.
 
 | Sprint | Manuscript snapshot | Package status |
@@ -35,6 +38,11 @@ Every listed sprint has a complete repository-wide checkpoint package.
 | Sprint-121–130 | [Sprint-130 snapshot](manuscript/checkpoints/Sprint-130.md) | Approximate-operator arc completed |
 | Sprint-131–140 | [Sprint-140 snapshot](manuscript/checkpoints/Sprint-140.md) | Dependent-information arc completed |
 | Sprint-141–150 | [Sprint-150 snapshot](manuscript/checkpoints/Sprint-150.md) | Functorial-splitting arc completed |
+| Sprint-151–160 | [Sprint-160 snapshot](manuscript/checkpoints/Sprint-160.md) | Computational arc completed |
+| Sprint-161–170 | [Sprint-170 snapshot](manuscript/checkpoints/Sprint-170.md) | Quantitative-approximation arc completed |
+| Sprint-171–180 | [Sprint-180 snapshot](manuscript/checkpoints/Sprint-180.md) | Synthetic-application arc completed |
+| Sprint-181–190 | [Sprint-190 snapshot](manuscript/checkpoints/Sprint-190.md) | New-consequence gate deferred |
+| Sprint-191–200 | [Sprint-200 snapshot](manuscript/checkpoints/Sprint-200.md) | Final readiness gate completed with naming deferred |
 
 ## Package Directories
 
@@ -49,4 +57,4 @@ Every listed sprint has a complete repository-wide checkpoint package.
 - `releases/`
 - `solutions/`
 
-Each directory contains `Sprint-001.md` through `Sprint-150.md`.
+Each directory contains `Sprint-001.md` through `Sprint-200.md`.

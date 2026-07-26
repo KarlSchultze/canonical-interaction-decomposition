@@ -1,5 +1,13 @@
 # Canonical Interaction Decomposition
 
+**Current checkpoint: Sprint-202.** The manuscript has been rebuilt after
+independent Gemini and Claude reviews. It now shows the C-016/C-017 proofs,
+distinguishes Boolean and general semilattice scopes, exposes Möbius
+amplification, and records remaining literature and application gaps.
+
+The current reading copy is `manuscript/working-manuscript.md`. The next cycle
+is specified in `SPRINTS-203-300-PLAN.md`.
+
 ## Current Checkpoint
 
 Sprint-050 is complete. The readable manuscript is
@@ -29,6 +37,10 @@ bounded classical exposition.
 Sprints 121–150 add audited reference-relative perturbation bounds (C-017),
 meet-admissible dependent decompositions (C-018), and functorial splitting
 (C-019). These remain bounded classical exposition.
+
+Sprints 151–200 add the dense computational baseline C-020, conditional tail
+bound C-021, two synthetic application validations, and the final readiness
+audit. Reserved final naming is deferred.
 
 This repository is the publication-facing home for the canonical interaction decomposition research program.
 

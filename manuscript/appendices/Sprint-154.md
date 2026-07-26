@@ -1,0 +1,8 @@
+# Sprint-154 — Appendix Review
+
+**Focus:** Sparse-recovery candidate
+
+Specified the sampling, noise, and identifiability data required before a recovery claim.
+
+Closed as a status-labeled research checkpoint. No public release or
+unauthorized reserved naming was created.
