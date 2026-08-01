@@ -71,4 +71,14 @@ Current checkpoint: Sprint-020. C-001–C-004 are Audited within Illustrative or
 
 ## Naming Policy
 
+## Sprint-400 checkpoint
+
+The current reading copy includes C-025 through C-028: exact signature
+coarsening, merged perturbation bounds, finite branch-star conditional
+expectations, useful stability budgets, and an explicit-poset complexity
+statement. All eleven canonical surfaces contain Sprints 303–400. Internal
+coherence passes; novelty, external validity, and final naming remain deferred.
+
+## Naming Policy
+
 “The LRAK Theorem” is reserved for the final grand theorem and must not be used elsewhere.

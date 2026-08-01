@@ -194,3 +194,15 @@ At every hundred-sprint boundary:
 4. After Sprint-`#02` passes the repository-wide closure gate, commit and push
    both project repositories directly on `main`. Do not push between `#01` and
    `#02`, open a pull request, rewrite history, or rename branches.
+
+## Sprints 303-400 closure
+
+This planned cycle is complete locally. C-025 through C-028 and their
+executable checks pass. Sprint-401 is the next independent Gemini and Claude
+review; Sprint-402 is the sole-authority voice and structure refinement. Push
+occurs only after Sprint-402 passes repository-wide verification.
+
+## Sprint-402 closure
+
+The review and voice-refinement gate is complete. Work now follows the detailed
+`SPRINTS-403-600-PLAN.md`; the next mandatory review and push gate is 501–502.

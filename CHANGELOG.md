@@ -132,3 +132,17 @@
 - Sprint-020: audited C-003 and C-004, deferred all promotion, and recommended a non-arbitrary construction track.
 
 Every entry above includes frontmatter, chapters, figures, bibliography, appendices, exercises, proofs, references, releases, and solutions records.
+
+### Sprints 303-400
+
+- Proved exact observation-signature coarsening and additive merged error bounds.
+- Extended the branch-star conditional-expectation law to finitely many branches.
+- Added useful Mobius error budgets and an explicit-poset input complexity statement.
+- Added deterministic checks, robustness records, 98 checkpoint sets, and the Sprint-400 monograph.
+
+### Sprints 401-402
+
+- Archived independent Gemini and Claude major-revision reports and a joint disposition.
+- Distinguished primitive-component merge errors from cumulative pre-inversion errors.
+- Added the rank-dependent subspace amplification formula and input-sensitive total cost.
+- Added controlled-noise checks and completed the sole-authority voice refinement.

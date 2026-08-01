@@ -261,7 +261,7 @@ def build():
         ),
         Spacer(1, 0.2 * inch),
         Paragraph(
-            "Research draft - Sprint-302",
+            "Research draft - Sprint-402",
             ParagraphStyle("Edition", fontName="Times-Roman", fontSize=10, alignment=TA_CENTER),
         ),
         NextPageTemplate("body"),

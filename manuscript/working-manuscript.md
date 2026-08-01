@@ -654,7 +654,80 @@ as a whole. The reserved final title remains deferred.
 
 ---
 
-## 14. Editorial status
+## 14. What the third cycle added
+
+The third cycle asks a small question.
+
+What remains when we keep only some cumulative observations?
+
+Let \(L\) be finite. Let \(R\subseteq L\) contain the top. For each primitive
+label \(y\), record the binary column
+
+\[
+s_R(y)=(\mathbf 1_{y\leq x})_{x\in R}.
+\]
+
+This is the retained zeta matrix, read one column at a time. Equal columns
+cannot be separated by the observations. Their primitive components appear
+only through their sum. No automorphism hypothesis is needed. We are reading
+the kernel of a finite linear map.
+
+This is not Möbius inversion on the induced subposet \(R\). Its Möbius function
+need not be the restriction of the one on \(L\). The full grading remains on
+\(L\); only the observation rows are retained.
+
+Two error statements must remain separate. If \(Q_y(E)\) and \(Q_y(P)\) are
+already formed primitive operators in a normed operator space and
+
+\[
+\|Q_y(E)-Q_y(P)\|\leq\eta_y,
+\]
+
+then a signature class \(A\) obeys
+
+\[
+\left\|\sum_{y\in A}Q_y(E)-\sum_{y\in A}Q_y(P)\right\|
+\leq\sum_{y\in A}\eta_y.
+\]
+
+That is the triangle inequality. If the errors are attached to cumulative
+observations before inversion, the correct budget contains Möbius weights:
+
+\[
+\sum_{y\leq x}|\mu(y,x)|\varepsilon_y\leq\delta.
+\]
+
+Write \(M_x=\sum_{y\leq x}|\mu(y,x)|\). A uniform sufficient premise is
+\(\varepsilon\leq\delta/M_x\). In a Boolean interval of rank \(k\),
+\(M_x=2^k\). In the subspace lattice over \(\mathbb F_q\), an element of rank
+\(k\) has
+
+\[
+M_x=\prod_{i=0}^{k-1}(1+q^i).
+\]
+
+The earlier rank-\(r\) expression was the top case \(k=r\). None of these
+sufficient constants is claimed sharp.
+
+There is also a finite independent-branch lemma. For mutually independent
+finite \(Z,U_1,\ldots,U_m\), conditional expectations onto
+\(\sigma(Z,U_i)\) multiply pairwise to conditional expectation onto
+\(\sigma(Z)\). This does not classify general DAGs, non-star trees, dependent
+branches, or infinite families.
+
+Computational cost depends on the input. With \(N\) elements, a topological
+order, and the full order relation supplied, direct inversion uses \(O(N^2)\)
+operator additions. With a Hasse DAG containing \(E\) cover edges, reachability
+can first be built by a search from each vertex in \(O(N(N+E))\) time. Implicit
+posets require their own input-sensitive account.
+
+Controlled-noise tests now check both error regimes. The Wine vignette remains
+a sanity check on one small dataset under exact reconstruction. It is not
+evidence for novelty, scalability, or broad empirical validity.
+
+---
+
+## 15. Editorial status
 
 Sprint-201 archived the Gemini and Claude reviews separately and recorded a
 single disposition for every shared concern.
@@ -669,7 +742,10 @@ Sprint-301 repeated the external-review gate with the Sprint-300 packet.
 Sprint-302 applied the resulting corrections and repeated the sole-authority
 voice pass using only the unified current *Order Before Meaning* manuscript.
 
-This manuscript is the current canonical reading copy after Sprint-302.
+Sprints 303–400 added exact coarsening, finite branch-star, useful-stability,
+and explicit-input computational results. Sprints 401–402 then applied separate
+external reviews and the sole-authority voice refinement. This manuscript is
+the current canonical reading copy after Sprint-402.
 
 ---
 

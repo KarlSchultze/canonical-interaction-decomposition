@@ -73,3 +73,13 @@ Every listed sprint has a complete repository-wide checkpoint package.
 - `solutions/`
 
 Each directory contains `Sprint-001.md` through `Sprint-200.md`.
+
+| Sprint-203–300 | [Sprint-300 snapshot](manuscript/checkpoints/Sprint-300.md) | Second research cycle completed |
+| Sprint-301–302 | [Sprint-302 snapshot](manuscript/checkpoints/Sprint-302.md) | Independent review and refinement published |
+| Sprint-303–400 | [Sprint-400 snapshot](manuscript/checkpoints/Sprint-400.md) | Third research and evidence cycle completed locally |
+
+Every package directory now contains `Sprint-001.md` through `Sprint-400.md`.
+
+| Sprint-401–402 | [Sprint-402 snapshot](manuscript/checkpoints/Sprint-402.md) | Independent review, controlled-noise correction, and voice refinement published |
+
+Every package directory now contains `Sprint-001.md` through `Sprint-402.md`.
