@@ -1,12 +1,13 @@
 # Canonical Interaction Decomposition
 
-**Current checkpoint: Sprint-202.** The manuscript has been rebuilt after
-independent Gemini and Claude reviews. It now shows the C-016/C-017 proofs,
-distinguishes Boolean and general semilattice scopes, exposes Möbius
-amplification, and records remaining literature and application gaps.
+**Current checkpoint: Sprint-302.** The second research cycle added
+domain-specific Möbius amplification formulas, an exact restriction-merging
+result, a verified three-branch dependent-information system, a noncommuting
+negative control, and a reproducible UCI Wine application.
 
-The current reading copy is `manuscript/working-manuscript.md`. The next cycle
-is specified in `SPRINTS-203-300-PLAN.md`.
+The independent Gemini/Claude gate and unified-current *Order Before Meaning*
+voice pass are complete. The current reading copy is
+`manuscript/working-manuscript.md`.
 
 ## Current Checkpoint
 

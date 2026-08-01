@@ -1,5 +1,28 @@
 # Changelog
 
+## Sprints 301–302 — 2026-08-01
+
+- Archived separate Gemini and Claude reviews of the Sprint-300 packet.
+- Restored the top-element hypothesis in the C-023 manuscript statement.
+- Isolated incomparable-pair verification in C-024.
+- Displayed the noncommuting five-point control.
+- Added a useful-regime statement for Möbius-amplified stability.
+- Reframed UCI Wine as a computational vignette.
+- Repeated the unified-current *Order Before Meaning* voice pass.
+
+## Sprints 203–300 — 2026-07-27
+
+- Added C-022: Möbius amplification on chains, Boolean intervals, and finite
+  subspace lattices.
+- Added C-023: exact component merging under restriction.
+- Added C-024: a three-branch conditional-expectation system.
+- Added a noncommuting dependent-information control.
+- Added and executed the UCI Wine coalition-decomposition packet.
+- Rechecked computation, approximation, theorem dependencies, counterexamples,
+  novelty language, and monograph structure.
+- Generated and visually inspected the Sprint-300 monograph PDF.
+- Kept the reserved final title deferred.
+
 ## Sprints 201–202 — 2026-07-25
 
 - Archived independent Gemini and Claude reviews and reconciled their findings.

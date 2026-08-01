@@ -1,5 +1,20 @@
 # Canonical Sprint Checkpoint Index
 
+- Sprint-302 — external-review disposition and sole-authority voice pass
+- Sprint-301 — independent Gemini and Claude review
+
+- Sprint-300 — final evidence decision for the 203–300 cycle
+- Sprints 291–299 — reproducibility, falsification, and red-team gate
+- Sprints 281–290 — monograph construction and PDF review
+- Sprints 271–280 — literature and novelty audit
+- Sprints 261–270 — independent UCI Wine application
+- Sprints 251–260 — approximation and tail diagnostics
+- Sprints 241–250 — computational extension
+- Sprints 231–240 — dependent-information systems
+- Sprints 221–230 — quantitative stability
+- Sprints 211–220 — semilattice representations
+- Sprints 203–210 — Sprint-201 evidence closure
+
 - Sprint-202 — full voice, structure, proof, and evidence refinement
 - Sprint-201 — independent Gemini and Claude review
 

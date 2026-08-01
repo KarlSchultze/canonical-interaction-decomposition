@@ -1,5 +1,24 @@
 # Foundational Roadmap
 
+## Sprint-302 Position
+
+The #01/#02 gate is complete. Sprint-301 found no false theorem and exposed a
+missing top-element hypothesis in the manuscript restatement of C-023.
+Sprint-302 restored that hypothesis, narrowed C-024, proved the anisotropic
+tail remark, displayed the negative control, reframed UCI Wine as a
+computational vignette, and repeated the sole-authority voice pass.
+
+## Sprint-300 Position
+
+Sprints 203–300 are complete. C-022 records domain-specific Möbius
+amplification, C-023 records component merging under restriction, and C-024
+records the exact three-branch information system. The independent-data
+application is reproducible but descriptive rather than causal.
+
+Sprint-301 will obtain separate Gemini and Claude reviews. Sprint-302 will
+apply their disposition and repeat the unified-current-*Order Before Meaning*
+voice pass before publication.
+
 ## Sprint-202 Position
 
 The review-and-voice cycle is complete. Gemini and Claude found no false

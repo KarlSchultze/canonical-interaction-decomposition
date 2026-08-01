@@ -1,0 +1,13 @@
+# Sprint-228 - releases checkpoint
+
+## Objective
+
+Test weighted operator norms
+
+## Result
+
+The stability analysis now separates algebraic validity from domain-dependent MÃ¶bius amplification.
+
+## Surface review
+
+The release surface records the checkpoint without promoting unresolved claims.

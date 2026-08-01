@@ -1,6 +1,6 @@
 # Canonical Interaction Decomposition
 
-## Working manuscript after Sprint-202
+## Working manuscript after Sprint-302
 
 Karl Schultze
 
@@ -317,6 +317,16 @@ The quantity \(M_x\) is part of the result, not a harmless constant. It may
 grow quickly with the interval \([0,x]\). No rank-only or dimension-free bound
 is assumed here. In the \(M_3\) example, \(M_1=6\).
 
+For a target component error \(\delta\), the uniform estimate is informative
+only in a regime such as
+
+\[
+\varepsilon\le \frac{\delta}{M_x}.
+\]
+
+On Boolean intervals this requires \(\varepsilon\le\delta 2^{-r}\). The
+theorem is reference-relative, not dimension-free.
+
 ### Theorem 6.1 — reference-relative defect bounds (C-017)
 
 With \(\Delta_x=Q_x(E)-Q_x(P)\), one has
@@ -395,10 +405,11 @@ for every \(x,y\in L\).
 Under this condition, Theorem 5.1 applies without change. This is C-018.
 
 The condition is an assumption to verify, not a consequence of arbitrary
-dependence. A two-extension diamond with a shared latent variable supplies a
-small exact example. Systems with three or more dependent extensions remain a
-separate validation problem. Until they are tested, the application claim is
-limited accordingly.
+dependence. When \(y\le x\), the tower property already gives
+\(E_xE_y=E_yE_x=E_y\). The real verification burden lies with incomparable
+pairs. A two-extension diamond supplies a small example. The three-branch
+construction in Section 13 is a finite star system, not a classification of
+arbitrary dependent information.
 
 The decomposition is geometric. It is not automatically causal, and it is not
 automatically a standard statistical interaction parameter.
@@ -422,8 +433,10 @@ Compatible isometries carry each graded piece to the corresponding graded
 piece, and tensor products preserve the construction under the natural product
 indexing.
 
-Restriction deserves care. Passing to a smaller indexing domain can merge
-components. It need not preserve their original labels one by one.
+Restriction deserves care. Let \(L'\subseteq L\) be a meet-subsemilattice
+containing the original top element \(1\). Passing to \(L'\) can merge
+components. It need not preserve their original labels one by one. No
+approximate or noise-robust merging theorem is claimed.
 
 This categorical language organizes the theorem. It does not add a novelty
 claim by itself.
@@ -483,6 +496,15 @@ C\sum_{j=r+1}^{d}\binom dj\rho^j.
 
 This is C-021. It is explicitly a Boolean-lattice corollary. No arbitrary
 semilattice version is asserted.
+
+An anisotropic premise
+
+\[
+\|Q_Af\|_2^2\le C\prod_{i\in A}\rho_i
+\]
+
+gives the corresponding tail sum by substituting this premise term by term in
+the Parseval tail. No stronger closed form is asserted.
 
 The decay premise is essential. A parity function may place all nonconstant
 energy at the highest order, so low-order truncation can fail completely.
@@ -544,7 +566,95 @@ The last question remains open.
 
 ---
 
-## 13. Editorial status
+## 13. What the second cycle taught us
+
+The next question was not how much more notation we could add.
+
+It was whether the theory would remain clear when we pressed on its weakest
+places.
+
+Sprints 203–300 did that. Three results survived the pressure.
+
+First, the amplification factor in the stability theorem can now be read from
+the domain. If
+
+\[
+M_x=\sum_{y\le x}|\mu(y,x)|,
+\]
+
+then a nonminimal point of a chain has \(M_x=2\), a Boolean interval of rank
+\(r\) has \(M_x=2^r\), and a rank-\(r\) interval in the lattice of subspaces
+over \(\mathbf F_q\) has
+
+\[
+M_x=\prod_{i=0}^{r-1}(1+q^i).
+\]
+
+This does not improve the general bound. It tells us when the general bound is
+likely to be useful.
+
+Second, restriction has a precise meaning. When an exact \(L\)-grading is
+observed only through a meet-subsemilattice \(L'\), old components merge
+exactly when they have the same retained up-set:
+
+\[
+\{x\in L':y\le x\}=\{x\in L':z\le x\}.
+\]
+
+The new primitive component is the orthogonal sum over that equivalence class.
+
+Third, the dependent-information example now has three branches. Let
+\(Z,U,V,W\) be mutually independent finite random variables. Conditional
+expectations onto
+
+\[
+\sigma(Z,U),\qquad \sigma(Z,V),\qquad \sigma(Z,W)
+\]
+
+have pairwise product equal to conditional expectation onto \(\sigma(Z)\).
+The proof is a direct calculation on product functions. A separate finite
+distribution produces noncommuting conditional expectations, so the exact law
+is not being smuggled in as a universal property of dependence.
+
+For that control, take the uniform five-point space and the partitions
+
+\[
+\{\{0,1\},\{2,3,4\}\},
+\qquad
+\{\{0,1,2\},\{3,4\}\}.
+\]
+
+Their two block-averaging matrices do not commute.
+
+### A computational vignette
+
+The UCI Wine dataset supplies a small public implementation test outside the
+synthetic fixtures. It does not validate Theorem 5.1. The protocol uses a deterministic
+holdout, nearest-centroid and diagonal-Gaussian classifiers, all \(64\)
+coalitions, and a shuffled-label control.
+
+Both model families reconstruct their coalition tables exactly under Boolean
+Möbius inversion. The full-coalition holdout accuracies in this one protocol
+were \(0.888889\) and \(0.861111\). A shuffled-label nearest-centroid control
+fell to \(0.583333\).
+
+These numbers are implementation evidence. They do not identify causal
+interactions, and they do not make the components invariant under a change of
+model, split, metric, or feature set.
+
+### What remains
+
+The mathematical core remains coherent after the new proofs, counterexamples,
+and deterministic checks.
+
+That is meaningful progress. It is not the same as a novelty result.
+
+The source audit still does not justify a strong novelty claim for the package
+as a whole. The reserved final title remains deferred.
+
+---
+
+## 14. Editorial status
 
 Sprint-201 archived the Gemini and Claude reviews separately and recorded a
 single disposition for every shared concern.
@@ -555,7 +665,11 @@ voice reference was only the unified current manuscript of *Order Before
 Meaning*. Earlier drafts, translations, PDFs, public copy, and repository
 documentation were excluded.
 
-This manuscript is the current canonical reading copy after Sprint-202.
+Sprint-301 repeated the external-review gate with the Sprint-300 packet.
+Sprint-302 applied the resulting corrections and repeated the sole-authority
+voice pass using only the unified current *Order Before Meaning* manuscript.
+
+This manuscript is the current canonical reading copy after Sprint-302.
 
 ---
 
