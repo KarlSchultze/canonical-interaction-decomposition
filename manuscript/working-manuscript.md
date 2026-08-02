@@ -785,7 +785,60 @@ novelty claim can be entertained.
 
 ---
 
-## 16. Editorial status
+## 16. What the fifth cycle added
+
+Once an observation map has a kernel, a natural question appears.
+
+Which transformations respect what can be observed?
+
+Fix one scalar field. Let \(A:V^L\to V^R\) and \(B:V^M\to V^S\) be linear
+retained-observation maps, and let \(T:V^L\to V^M\) be linear. The rule
+
+\[
+[q]\longmapsto[Tq]
+\]
+
+descends to the observation quotients exactly when
+
+\[
+T(\ker A)\subseteq\ker B.
+\]
+
+This condition is necessary and sufficient for the displayed rule to be
+well-defined and linear. It says nothing by itself about injectivity or
+surjectivity. A representative may change by an invisible vector. Its image
+must change by something invisible as well.
+
+Full Cartesian product posets with coordinatewise order give a second exact
+identity. Their zeta and Möbius matrices are Kronecker products. Define
+\(M_x=\sum_{y\leq x}|\mu(y,x)|\). Then the absolute row budget factors:
+
+\[
+M_{(x_1,x_2)}=M_{x_1}M_{x_2}.
+\]
+
+This is algebraic factorization. It does not assert statistical independence,
+and it need not survive after elements are deleted from the product.
+
+The baseline computational accounting can also be stated when the input is
+sharper.
+If a topological order and all \(C\) strict comparable pairs are supplied, the
+direct recurrence performs one operator subtraction for each predecessor pair.
+The transform stage therefore uses \(C\) such operations, with
+\(O(N+C)\) scalar bookkeeping. This counts the displayed recurrence; it is not
+an optimality theorem. Constructing the comparable-pair list is separate, and
+special posets may permit faster transforms.
+
+The executable check experiments/check_cycle_503_600.py compares direct and
+Kronecker transforms and tests quotient descent on finite matrices. The broader
+experiment directory verifies reconstruction. These checks support the
+implementation.
+They do not settle novelty, floating-point optimality, dependent-system
+classification, or external utility.
+
+---
+
+## 17. Editorial status
 
 Sprint-201 archived the Gemini and Claude reviews separately and recorded a
 single disposition for every shared concern.
@@ -806,8 +859,11 @@ external reviews and the sole-authority voice refinement. Sprints 403–500
 replaced signature-only identifiability with the retained-zeta quotient,
 derived interval-rank amplification products, and completed a new evidence
 gate. Sprints 501–502 added the independent review, explicit kernel example,
-weighted-sum clarification, and sole-authority voice pass. This manuscript is
-the current canonical reading copy after Sprint-502.
+weighted-sum clarification, and sole-authority voice pass. Sprints 503–600
+added quotient descent, tensor factorization, comparable-pair accounting, and
+the Sprint-600 evidence gate. Sprints 601–602 applied independent review and a
+sole-authority voice refinement. This manuscript is the current canonical
+reading copy after Sprint-602.
 
 ---
 

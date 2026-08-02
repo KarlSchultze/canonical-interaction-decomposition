@@ -87,3 +87,12 @@ Every package directory now contains `Sprint-001.md` through `Sprint-402.md`.
 | Sprint-403–500 | [Sprint-500 snapshot](manuscript/checkpoints/Sprint-500.md) | Retained-zeta quotient, rank products, input-sensitive complexity, and evidence gate |
 
 Every package directory now contains `Sprint-001.md` through `Sprint-500.md`.
+
+| Sprint-501–502 | [Sprint-502 snapshot](manuscript/checkpoints/Sprint-502.md) | Independent review, explicit kernel example, and voice refinement published |
+| Sprint-503–600 | [Sprint-600 snapshot](manuscript/checkpoints/Sprint-600.md) | Quotient descent, tensor factorization, sparse accounting, and evidence gate completed locally |
+
+Every package directory now contains `Sprint-001.md` through `Sprint-600.md`.
+
+| Sprint-601–602 | [Sprint-602 snapshot](manuscript/checkpoints/Sprint-602.md) | Independent dual review, accepted corrections, and sole-authority voice refinement published |
+
+Every package directory now contains `Sprint-001.md` through `Sprint-602.md`.

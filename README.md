@@ -82,3 +82,7 @@ coherence passes; novelty, external validity, and final naming remain deferred.
 ## Naming Policy
 
 “The LRAK Theorem” is reserved for the final grand theorem and must not be used elsewhere.
+
+## Sprint-602 checkpoint
+
+The Sprint-601 independent Gemini and Claude reviews are archived in the laboratory. Sprint-602 applies their accepted corrections and the sole-authority voice pass. The current reading copy now types quotient descent over a common scalar field, limits tensor factorization to full Cartesian product posets, defines absolute row budgets explicitly, and labels comparable-pair counts as baseline recurrence accounting. All eleven canonical surfaces are current through Sprint-602; novelty, external validity, and final naming remain deferred.

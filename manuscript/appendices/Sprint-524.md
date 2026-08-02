@@ -1,0 +1,13 @@
+# Sprint-524 - appendices checkpoint
+
+## Objective
+
+Study tensor products and factorization of Mobius amplification budgets: construct the smallest examples
+
+## Result
+
+C-033 proves tensor factorization of zeta transforms, Mobius inverses, and absolute row-amplification budgets.
+
+## Surface review
+
+The appendix surface records technical detail and reproducibility material.

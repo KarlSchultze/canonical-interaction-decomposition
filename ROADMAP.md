@@ -206,3 +206,7 @@ occurs only after Sprint-402 passes repository-wide verification.
 
 The review and voice-refinement gate is complete. Work now follows the detailed
 `SPRINTS-403-600-PLAN.md`; the next mandatory review and push gate is 501–502.
+
+## Sprint-602 closure
+
+The Sprint-601 independent-review gate and Sprint-602 voice/structure refinement are complete. The accepted corrections preserve the finite claims while making their types, product hypotheses, norms, evidence links, and computational scope explicit. The next cycle is Sprints 603–700, followed by the mandatory Sprint-701/702 review, refinement, and publication gate.

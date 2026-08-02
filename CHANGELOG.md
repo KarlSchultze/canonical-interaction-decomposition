@@ -153,3 +153,11 @@ Every entry above includes frontmatter, chapters, figures, bibliography, appendi
 - Derived Boolean and subspace amplification products by interval rank.
 - Separated full-relation, Hasse-DAG, and implicit-poset computational contracts.
 - Added enumeration checks and completed every canonical Sprint-403–500 surface.
+
+### Sprints 501-600
+
+- Applied independent Sprint-501 reviews and the Sprint-502 sole-authority refinement.
+- Added an explicit distinct-column retained-zeta kernel dependency.
+- Proved quotient descent under the exact kernel-preservation condition.
+- Proved tensor factorization of product-poset transforms and amplification budgets.
+- Added comparable-pair-sensitive inversion accounting and completed all Sprint-503–600 surfaces.
