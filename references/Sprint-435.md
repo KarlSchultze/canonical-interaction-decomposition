@@ -1,0 +1,13 @@
+# Sprint-435 - references checkpoint
+
+## Objective
+
+Separate Hasse-input reachability, zeta construction, and inversion complexity: search for counterexamples
+
+## Result
+
+C-031 reports reachability, relation materialization, and inversion costs separately for each finite-poset input model.
+
+## Surface review
+
+The reference surface records the source or the unresolved source obligation.

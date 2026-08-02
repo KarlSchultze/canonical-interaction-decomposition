@@ -83,3 +83,7 @@ Every package directory now contains `Sprint-001.md` through `Sprint-400.md`.
 | Sprint-401–402 | [Sprint-402 snapshot](manuscript/checkpoints/Sprint-402.md) | Independent review, controlled-noise correction, and voice refinement published |
 
 Every package directory now contains `Sprint-001.md` through `Sprint-402.md`.
+
+| Sprint-403–500 | [Sprint-500 snapshot](manuscript/checkpoints/Sprint-500.md) | Retained-zeta quotient, rank products, input-sensitive complexity, and evidence gate |
+
+Every package directory now contains `Sprint-001.md` through `Sprint-500.md`.

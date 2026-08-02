@@ -146,3 +146,10 @@ Every entry above includes frontmatter, chapters, figures, bibliography, appendi
 - Distinguished primitive-component merge errors from cumulative pre-inversion errors.
 - Added the rank-dependent subspace amplification formula and input-sensitive total cost.
 - Added controlled-noise checks and completed the sole-authority voice refinement.
+
+### Sprints 403-500
+
+- Replaced signature-only identifiability with the retained-zeta kernel/image quotient.
+- Derived Boolean and subspace amplification products by interval rank.
+- Separated full-relation, Hasse-DAG, and implicit-poset computational contracts.
+- Added enumeration checks and completed every canonical Sprint-403–500 surface.

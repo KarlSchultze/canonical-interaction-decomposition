@@ -660,8 +660,10 @@ The third cycle asks a small question.
 
 What remains when we keep only some cumulative observations?
 
-Let \(L\) be finite. Let \(R\subseteq L\) contain the top. For each primitive
-label \(y\), record the binary column
+Let \(L\) be finite, let \(V\) be a real or complex vector space, and let
+\(R\subseteq L\) contain the top. The retained zeta map
+\(Z_R:V^L\to V^R\) is linear. For each primitive label \(y\), record its binary
+column
 
 \[
 s_R(y)=(\mathbf 1_{y\leq x})_{x\in R}.
@@ -669,8 +671,27 @@ s_R(y)=(\mathbf 1_{y\leq x})_{x\in R}.
 
 This is the retained zeta matrix, read one column at a time. Equal columns
 cannot be separated by the observations. Their primitive components appear
-only through their sum. No automorphism hypothesis is needed. We are reading
-the kernel of a finite linear map.
+only through their sum. No automorphism hypothesis is needed.
+
+But equal columns are not always the whole story. Distinct retained columns can
+also satisfy a linear dependence. The general ambiguity is the kernel of the
+retained zeta map \(Z_R\). The observable object is its image, and the
+identifiable primitive object is the quotient
+
+\[
+V^L/\ker Z_R\cong\operatorname{im} Z_R.
+\]
+
+Signature classes describe the most immediate merging. The kernel describes
+all of it. A four-column example makes the difference visible. In the rank-two
+Boolean lattice, retain the rows \(\{1\}\), \(\{2\}\), and the top. The four
+columns are distinct, but
+
+\[
+c_{\varnothing}-c_{\{1\}}-c_{\{2\}}+c_{\{1,2\}}=0.
+\]
+
+There is ambiguity without any repeated signature.
 
 This is not Möbius inversion on the induced subposet \(R\). Its Möbius function
 need not be the restriction of the one on \(L\). The full grading remains on
@@ -727,7 +748,44 @@ evidence for novelty, scalability, or broad empirical validity.
 
 ---
 
-## 15. Editorial status
+## 15. What the fourth cycle corrected
+
+The fourth cycle did not begin by asking for a larger theorem.
+
+It asked whether the previous statement was exact.
+
+That check exposed the difference between repeated columns and the full kernel
+of an observation map. It also replaced ambient-rank formulas with interval-rank
+formulas, and it separated three computational inputs: a full order relation, a
+Hasse diagram, and an implicit order oracle.
+
+The resulting claims are narrower.
+
+They are also better.
+
+For Boolean intervals, the absolute Möbius sum is \(2^k\). For a rank-\(k\)
+subspace interval over \(\mathbb F_q\), a codimension-\(j\) lower subspace has
+Möbius magnitude \(q^{\binom{j}{2}}\). The weighted Gaussian-binomial identity
+therefore gives
+
+\[
+\sum_{j=0}^{k}{k\brack j}_q q^{\binom{j}{2}}
+=\prod_{i=0}^{k-1}(1+q^i).
+\]
+
+This product is not the unweighted number of subspaces. The deterministic
+checks enumerate retained-row systems on small Boolean
+lattices and verify these rank-dependent products for several finite fields.
+They are falsification tools, not novelty evidence.
+
+The literature obligation has expanded accordingly. Incidence algebra is only
+the beginning. Lattice-valued cooperative games, interaction indices, and
+feature attribution on non-Boolean domains must be compared directly before a
+novelty claim can be entertained.
+
+---
+
+## 16. Editorial status
 
 Sprint-201 archived the Gemini and Claude reviews separately and recorded a
 single disposition for every shared concern.
@@ -744,8 +802,12 @@ voice pass using only the unified current *Order Before Meaning* manuscript.
 
 Sprints 303–400 added exact coarsening, finite branch-star, useful-stability,
 and explicit-input computational results. Sprints 401–402 then applied separate
-external reviews and the sole-authority voice refinement. This manuscript is
-the current canonical reading copy after Sprint-402.
+external reviews and the sole-authority voice refinement. Sprints 403–500
+replaced signature-only identifiability with the retained-zeta quotient,
+derived interval-rank amplification products, and completed a new evidence
+gate. Sprints 501–502 added the independent review, explicit kernel example,
+weighted-sum clarification, and sole-authority voice pass. This manuscript is
+the current canonical reading copy after Sprint-502.
 
 ---
 
