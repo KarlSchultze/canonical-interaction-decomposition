@@ -870,15 +870,35 @@ Exact descent has a sharp boundary. Fix norms and suppose a representative chang
 
 Products have a different kind of control. The difference between two finite Kronecker products expands as a telescoping sum, changing one factor at a time. For a named Kronecker-multiplicative norm, such as the spectral norm, each term is bounded by the norms of the unchanged factors times the changed-factor discrepancy. This is C-040. It is useful accounting, not a claim that noisy factors remain exact products.
 
-Deletion demands recomputation. A finite subset with the induced order has its own zeta matrix and its own inverse. The new Möbius matrix need not be a principal submatrix of the old one. C-041 turns the deleted Boolean square from an example into a general computational rule: restrict the order, rebuild zeta, then invert.
+Deletion demands recomputation. A finite subset with the induced order has a zeta matrix equal to the corresponding principal submatrix of the original zeta matrix. Its inverse, however, need not equal the corresponding principal submatrix of the original inverse. C-041 turns the deleted Boolean square from an example into a general computational rule: restrict the order, rebuild zeta, then invert.
 
-Sparsity can still be structural. If (D) is a down-set of a Boolean cube, removing a present coordinate keeps every mask inside (D). The standard coordinatewise zeta loop therefore closes on (D), and reversing additions to subtractions gives its inverse. C-042 counts exactly the internal cover pairs. The quantity (r|D|) is only a coarse upper bound. Arbitrary subsets do not inherit this guarantee.
+Sparsity can still be structural. If (D) is a down-set of a Boolean cube, removing a present coordinate keeps every mask inside (D). The standard coordinatewise zeta loop therefore closes on (D), and reversing additions to subtractions gives its inverse. C-042 counts exactly the internal cover pairs, equivalently (sum_{x in D} popcount(x)). The quantity (r|D|) is only a coarse upper bound. Arbitrary subsets do not inherit this guarantee.
 
 The executable check `experiments/check_cycle_703_800.py` tests the representative obstruction, the tensor perturbation bound, inherited-subposet recomputation, and restricted down-set transforms. These checks support the finite claims. They do not establish novelty or external utility.
 
 ---
 
-## 19. Editorial status
+## 19. Zero criteria and structured truncations
+
+The sensitivity bound has an exact endpoint. In finite normed spaces, the observed map (BT) factors through (V/ker A) if and only if (BT|_{ker A}=0), equivalently (||BT|_{ker A}||=0). This norm belongs to the restricted operator, not to the induced quotient operator. This is C-043. A positive externally supplied upper bound is inconclusive; only the restriction itself decides descent.
+
+Finite products admit a relative form. For dimension-compatible factor pairs in a Kronecker-multiplicative norm, factorwise bounds (||A_i-B_i|| <= delta_i||B_i||) imply a total relative factor (product_i(1+delta_i)-1). This is C-044. It assumes nonzero reference factors. The absolute telescoping bound remains the correct statement when a reference norm vanishes.
+
+Boolean down-sets are stable under union and intersection. The proof is immediate from downward closure, but the consequence is useful: admissible sparse domains themselves form a distributive lattice. C-045 concerns domains, not automatic consistency of values on overlaps.
+
+Rank truncation makes the update count explicit. For the masks of size at most (d) in rank (r), the domain has size (sum_{k=0}^d binom(r,k)). Its internal cover count is
+
+\[
+\sum_{k=1}^d k\binom{r}{k}=r\sum_{j=0}^{d-1}\binom{r-1}{j}.
+\]
+
+This is C-046 and is the exact restricted-transform update count. It replaces the coarse bound when the down-set is rank truncated.
+
+The executable check `experiments/check_cycle_803_900.py` verifies C-043 through C-046 through Boolean rank ten and finite matrix examples. The results remain standard finite structure, not a novelty claim.
+
+---
+
+## 20. Editorial status
 
 Sprint-201 archived the Gemini and Claude reviews separately and recorded a
 single disposition for every shared concern.
@@ -914,7 +934,14 @@ products, formalized inherited-subposet recomputation, and restricted Boolean
 transforms to down-sets. This is the current canonical reading copy after
 Sprint-800. Sprints 801–802 then corrected the exact descent obstruction,
 named the tensor norm, sharpened the down-set count, and repeated the
-sole-authority voice pass. This is the current reading copy after Sprint-802.
+sole-authority voice pass. Sprints 803–900 then sharpened descent to a zero
+criterion, derived relative tensor perturbation, proved down-set closure, and
+counted rank-truncated updates exactly. This is the current reading copy after
+Sprint-900.
+
+The Sprint-803-900 delivery record was then condensed without changing these results. Sprints 803-812 now contain ten complete milestone packages. Sprints 813-900 contain compact deliverable, verification, and boundary records organized into eight evidence arcs.
+
+Sprints 901-902 then applied independent reviews, made the restricted-norm notation explicit, sharpened tensor and subposet hypotheses, displayed the exact down-set update count, and repeated the sole-authority voice pass. This is the current reading copy after Sprint-902.
 
 ---
 

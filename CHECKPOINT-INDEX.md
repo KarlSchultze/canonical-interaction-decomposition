@@ -100,3 +100,15 @@ Every package directory now contains `Sprint-001.md` through `Sprint-602.md`.
 | Sprint-603–700 | [Sprint-700 snapshot](manuscript/checkpoints/Sprint-700.md) | Quotient functoriality, many-factor products, deletion obstruction, algorithm counts, and evidence gate completed locally |
 
 Every package directory now contains `Sprint-001.md` through `Sprint-700.md`.
+
+| Sprint-701-702 | [Sprint-702 snapshot](manuscript/checkpoints/Sprint-702.md) | Independent review and refinement published |
+| Sprint-703-800 | [Sprint-800 snapshot](manuscript/checkpoints/Sprint-800.md) | Sensitivity, tensor perturbation, inherited subposets, and down-set transforms |
+| Sprint-801-802 | [Sprint-802 snapshot](manuscript/checkpoints/Sprint-802.md) | Independent review and refinement published |
+| Sprint-803-812 | [Sprint-812 snapshot](manuscript/checkpoints/Sprint-812.md) | Ten integrated mathematical delivery packages |
+| Sprint-813-900 | [Sprint-900 snapshot](manuscript/checkpoints/Sprint-900.md) | Eight compact evidence arcs completed locally |
+
+Every package directory now contains `Sprint-001.md` through `Sprint-900.md`.
+
+| Sprint-901-902 | [Sprint-902 snapshot](manuscript/checkpoints/Sprint-902.md) | Independent review and sole-authority refinement of the condensed cycle |
+
+Every package directory now contains `Sprint-001.md` through `Sprint-902.md`.

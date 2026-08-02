@@ -175,6 +175,23 @@ Every entry above includes frontmatter, chapters, figures, bibliography, appendi
 
 ### Sprints 801-802
 
+### Sprints 803-900
+
+- Refactored the cycle into ten integrated deliverables for Sprints 803-812 and 88 compact evidence checkpoints for Sprints 813-900.
+- Preserved C-043 through C-046, all executable evidence, every canonical surface, and the Sprint-901/902 publication rule.
+
+### Sprints 901-902
+
+- Archived separate Gemini and Claude reviews and a reasoned disposition.
+- Clarified the restriction norm in C-043 and rejected a reviewer category error.
+- Added tensor dimension compatibility, zeta/inverse restriction language, and the exact down-set update formula.
+- Repeated the sole-authority voice pass with novelty and final naming deferred.
+
+- Identified exact descent with zero restricted observation seminorm.
+- Derived a relative finite Kronecker-product perturbation bound.
+- Proved union/intersection closure for Boolean down-sets.
+- Counted rank-truncated restricted-transform updates exactly and completed every Sprint-803–900 surface.
+
 - Archived separate Gemini and Claude reviews.
 - Corrected the exact quotient-descent obstruction.
 - Named the tensor norm and sharpened inherited-order and down-set language.

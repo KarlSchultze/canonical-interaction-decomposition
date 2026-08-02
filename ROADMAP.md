@@ -221,6 +221,16 @@ The review and sole-authority voice gate is complete. Both repositories may be p
 
 ## Sprint-802 closure
 
+## Sprints 803-900 closure
+
+The delivery history was condensed: Sprints 803-812 now hold complete milestone packages, while Sprints 813-900 use short deliverable/verification/boundary records in eight coherent arcs. The Sprint-901/902 publication gate is unchanged.
+
+## Sprint-902 closure
+
+The independent-review and sole-authority refinement gate is complete. Both repositories are ready to publish through Sprint-902.
+
+C-043 through C-046 and their checks pass. Every canonical surface reaches Sprint-900 locally. Sprint-901/902 is the next independent-review and refinement publication gate.
+
 The review and refinement gate is complete and ready to publish. Sprints 803-900 form the next local cycle; Sprint-901/902 remains the next publication gate.
 
 C-039 through C-042 and their executable checks pass. All eleven canonical surfaces reach Sprint-800 locally. Sprint-801 is the next independent review and Sprint-802 the next voice/refinement publication gate.
