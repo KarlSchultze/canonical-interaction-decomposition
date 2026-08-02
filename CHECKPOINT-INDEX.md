@@ -96,3 +96,7 @@ Every package directory now contains `Sprint-001.md` through `Sprint-600.md`.
 | Sprint-601–602 | [Sprint-602 snapshot](manuscript/checkpoints/Sprint-602.md) | Independent dual review, accepted corrections, and sole-authority voice refinement published |
 
 Every package directory now contains `Sprint-001.md` through `Sprint-602.md`.
+
+| Sprint-603–700 | [Sprint-700 snapshot](manuscript/checkpoints/Sprint-700.md) | Quotient functoriality, many-factor products, deletion obstruction, algorithm counts, and evidence gate completed locally |
+
+Every package directory now contains `Sprint-001.md` through `Sprint-700.md`.

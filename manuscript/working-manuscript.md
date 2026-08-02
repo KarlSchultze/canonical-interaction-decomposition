@@ -838,7 +838,33 @@ classification, or external utility.
 
 ---
 
-## 17. Editorial status
+## 17. Composition, many-factor products, and algorithmic boundaries
+
+The observation quotient behaves coherently under maps that preserve what is invisible. Its objects are vector spaces equipped with designated observation kernels. Its morphisms are linear maps that preserve those kernels exactly. If (T:A\to B) and (U:B\to C) are such morphisms, then (U\circ T) satisfies the composite inclusion. The induced maps obey
+
+\[
+[U\circ T]=[U]\circ[T],
+\]
+
+and the identity induces the identity. This is C-035. It is a statement about well-defined quotient maps. It does not supply injectivity or surjectivity.
+
+The full-product law also iterates. For finite posets (P_1,\ldots,P_n), with the full Cartesian product ordered coordinatewise,
+
+\[
+Z_{P_1\times\cdots\times P_n}=Z_{P_1}\otimes\cdots\otimes Z_{P_n},
+\qquad
+\mu_{P_1\times\cdots\times P_n}=\mu_{P_1}\otimes\cdots\otimes\mu_{P_n}.
+\]
+
+Induction from the two-factor identity proves C-036. The absolute row budget is therefore the product of the factor budgets. Deleting even one element can destroy this conclusion. Remove the Boolean element (e_01=(0,1)). The inherited subposet is ((0,0)<(1,0)<(1,1)), a three-chain whose recomputed long-interval Möbius value is zero; the corresponding full-square value is one. This explicit obstruction is C-037.
+
+Algorithm counts require equally careful names. On the rank-(r) Boolean lattice, the direct displayed recurrence visits exactly (3^r-2^r) strict subset pairs, including zero at rank zero. Under a unit-cost model for each supplied predecessor-pair update, this is also its operator-update count. The standard in-place fast zeta transform, and likewise its inverse, performs (r2^{r-1}) additions or subtractions for positive rank, and zero at rank zero. C-038 compares these named algorithms. It makes no universal optimality claim.
+
+The executable check `experiments/check_cycle_603_700.py` verifies C-035 through C-038, including finite matrix examples, products through five factors, the deletion obstruction, and Boolean ranks through eight. The remaining experiments test reconstruction, stability, dependent special cases, and descriptive applications. Together they pass the internal evidence gate. They do not settle novelty or broad external validity.
+
+---
+
+## 18. Editorial status
 
 Sprint-201 archived the Gemini and Claude reviews separately and recorded a
 single disposition for every shared concern.
@@ -862,8 +888,13 @@ gate. Sprints 501–502 added the independent review, explicit kernel example,
 weighted-sum clarification, and sole-authority voice pass. Sprints 503–600
 added quotient descent, tensor factorization, comparable-pair accounting, and
 the Sprint-600 evidence gate. Sprints 601–602 applied independent review and a
-sole-authority voice refinement. This manuscript is the current canonical
-reading copy after Sprint-602.
+sole-authority voice refinement. Sprints 603–700 added quotient functoriality,
+finite many-factor products, a deletion counterexample, named Boolean algorithm
+counts, numerical and dependent-system boundary checks, and a consolidated
+evidence gate. Sprints 701–702 then applied independent reviews, clarified exact
+kernel morphisms, componentwise order, deletion notation, and operation costs,
+and repeated the sole-authority voice pass. This manuscript is the current
+canonical reading copy after Sprint-702.
 
 ---
 
