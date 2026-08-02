@@ -864,7 +864,21 @@ The executable check `experiments/check_cycle_603_700.py` verifies C-035 through
 
 ---
 
-## 18. Editorial status
+## 18. When exact structure is perturbed
+
+Exact descent has a sharp boundary. Fix norms and suppose a representative changes by (k in ker A). If the restricted discrepancy satisfies (||BTk|| <= epsilon||k||), then the observed image changes by at most that amount. A positive upper bound alone proves no failure; it may be non-tight. Descent fails exactly when (BT) is nonzero on (ker A). C-039 records the sensitivity that remains when this exact obstruction occurs.
+
+Products have a different kind of control. The difference between two finite Kronecker products expands as a telescoping sum, changing one factor at a time. For a named Kronecker-multiplicative norm, such as the spectral norm, each term is bounded by the norms of the unchanged factors times the changed-factor discrepancy. This is C-040. It is useful accounting, not a claim that noisy factors remain exact products.
+
+Deletion demands recomputation. A finite subset with the induced order has its own zeta matrix and its own inverse. The new Möbius matrix need not be a principal submatrix of the old one. C-041 turns the deleted Boolean square from an example into a general computational rule: restrict the order, rebuild zeta, then invert.
+
+Sparsity can still be structural. If (D) is a down-set of a Boolean cube, removing a present coordinate keeps every mask inside (D). The standard coordinatewise zeta loop therefore closes on (D), and reversing additions to subtractions gives its inverse. C-042 counts exactly the internal cover pairs. The quantity (r|D|) is only a coarse upper bound. Arbitrary subsets do not inherit this guarantee.
+
+The executable check `experiments/check_cycle_703_800.py` tests the representative obstruction, the tensor perturbation bound, inherited-subposet recomputation, and restricted down-set transforms. These checks support the finite claims. They do not establish novelty or external utility.
+
+---
+
+## 19. Editorial status
 
 Sprint-201 archived the Gemini and Claude reviews separately and recorded a
 single disposition for every shared concern.
@@ -894,7 +908,13 @@ counts, numerical and dependent-system boundary checks, and a consolidated
 evidence gate. Sprints 701–702 then applied independent reviews, clarified exact
 kernel morphisms, componentwise order, deletion notation, and operation costs,
 and repeated the sole-authority voice pass. This manuscript is the current
-canonical reading copy after Sprint-702.
+canonical reading copy after Sprint-702. Sprints 703–800 then separated
+representative sensitivity from quotient descent, bounded perturbed finite
+products, formalized inherited-subposet recomputation, and restricted Boolean
+transforms to down-sets. This is the current canonical reading copy after
+Sprint-800. Sprints 801–802 then corrected the exact descent obstruction,
+named the tensor norm, sharpened the down-set count, and repeated the
+sole-authority voice pass. This is the current reading copy after Sprint-802.
 
 ---
 
