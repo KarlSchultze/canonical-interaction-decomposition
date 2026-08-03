@@ -31,10 +31,20 @@ Each surface is reviewed after every sprint.
 
 ## Required Sprint Files
 
-For Sprint `nnn`, each directory above that supports sprint records contains:
+## Sprint Identifier Schema
+
+The canonical forward identifier is a six-digit decimal number in the inclusive range `000000` through `999999`.
+
+- New sprint records beginning with Sprint 903 use `Sprint-NNNNNN`, for example `Sprint-000903.md`, `Sprint-001000.md`, and `Sprint-999999.md`.
+- Existing published records `Sprint-000` through `Sprint-902` retain their historical three-digit filenames and links. They are not duplicated or mass-renamed.
+- Human prose may omit leading zeroes when no ambiguity results, but filenames, sprint directories, plan rows, checkpoint headings, and generated cross-links use the canonical six-digit form for all new work.
+- Numeric tool inputs remain ordinary integers. Generators are responsible for canonical formatting and must reject values below 0 or above 999999.
+- At each hundred-sprint boundary, suffix `01` is the independent Gemini/Claude review and suffix `02` is the sole-authority refinement and publication gate. For example, the gate after Sprint 1000 is `Sprint-001001` and `Sprint-001002`.
+
+For a new Sprint `NNNNNN`, each directory above that supports sprint records contains:
 
 ```text
-Sprint-nnn.md
+Sprint-NNNNNN.md
 ```
 
 The root README, roadmap, and changelog maintain checkpoint-history tables or entries instead of separate sprint files.
