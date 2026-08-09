@@ -1050,3 +1050,41 @@ Occurrence fibers make the process local. No edge crosses fibers, and the finite
 A tree makes the geometry visible. Between two vertices there is one path, so a unit flow has nowhere else to go. Effective resistance is then the sum of the edge resistances on that path. Add a cycle and the flow gains alternatives. On a unit four-cycle, opposite vertices have effective resistance 1, not the single-path sum 2. This is C-066.
 
 The distinction matters. A certificate says which equalities are enough. A penalty says how rapidly disagreement is suppressed. Connectivity answers the first question. Spectrum and resistance begin to answer the second.
+
+
+# Weak is not absent
+
+Adding a positive comparison cannot weaken a graph penalty. The Laplacian gains a positive rank-one term. Its eigenvalues can rise, and its kernel can only lose directions. This is C-067.
+
+The resolvent moves in the opposite order. A stronger penalty produces a smaller response in every quadratic direction. No shared eigenbasis is required. This is C-068.
+
+The trace turns that order into one number. It counts softened degrees of freedom. As the penalty grows, the count falls toward the exact number of unconstrained component directions. This is C-069.
+
+Then a boundary appears. Make one bridge extremely weak. As long as its conductance is positive, the hard limit still treats the endpoints as connected. Remove the bridge first, and the hard limit sees two independent components. The two orders of limiting operations disagree. This is C-070.
+
+The lesson is structural. Small and zero are close as numbers. They need not be close after a constraint has been made absolute.
+
+
+# The scale that survives
+
+A comparison can weaken while the penalty attached to it grows. If we watch only one parameter, the result looks contradictory. If we watch their product, the contradiction disappears.
+
+For two sites, the constant direction is untouched. The contrast direction is multiplied by
+
+`1/(1+2 alpha epsilon)`.
+
+That one number tells the whole story. When `alpha epsilon` tends to zero, the comparison disappears. When it approaches a finite positive value, a soft comparison remains. When it tends to infinity, only consensus remains. These are not three unrelated limits. They are one ordered scale.
+
+The same distinction survives inside a larger graph. One new bridge changes the shifted inverse by one exact rank-one term. Between two fixed connected components, a bridge of weight `epsilon` opens the old zero contrast at first order:
+
+`lambda_2=epsilon(1/n_1+1/n_2)+O(epsilon^2)`.
+
+The remainder belongs to the fixed graphs. It is not uniform if component sizes grow or their internal gaps collapse.
+
+For a connected graph, the distance from the soft resolvent to hard consensus is exactly
+
+`1/(1+alpha lambda_2)`.
+
+Now let the bridge weaken and let the penalty vary with it. If `alpha epsilon` diverges, global consensus survives. If `alpha` diverges but `alpha epsilon` vanishes, each component reaches its own consensus while the two components remain separate. A finite positive product leaves a soft contrast between them.
+
+Before interpreting a constraint as absent, soft, or hard, we therefore ask a prior question: which scale survives?
